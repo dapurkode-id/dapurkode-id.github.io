@@ -7,5 +7,9 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [sitemap()],
   markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
-  redirects: { '/articles/page/2': '/articles' },
+  redirects: {
+    '/articles/page/2': '/articles',
+    '/portfolios/cermin-pintar-telliframe': '/portfolios',
+    '/portfolios/e-book-analisis-beban-kerja-setda-prov-bali': '/portfolios',
+  },
 });
