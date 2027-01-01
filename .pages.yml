@@ -59,6 +59,27 @@ content:
         pattern: "^[A-Za-z0-9_-]{11}$"
       - { name: body, label: Isi artikel, type: rich-text, options: { format: markdown, media: artikel } }
 
+  - name: articles-en
+    label: Artikel (Inggris)
+    type: collection
+    path: src/content/articles-en
+    operations: { rename: false } # alamat halaman mengikuti nama berkas
+    filename: "{primary}.md"
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - name: original
+        label: Artikel asli
+        description: Gambar utama, penulis, tanggal, dan video diambil dari artikel ini.
+        type: reference
+        required: true
+        options: { collection: articles, search: "name,fields.title", value: "{path}", label: "{primary}" }
+      - { name: title, label: Judul (Inggris), type: string, required: true }
+      - { name: description, label: Ringkasan (Inggris), type: text, required: true }
+      - { name: tags, label: Topik (Inggris), type: string, required: true, list: { min: 1 } }
+      - { name: body, label: Isi artikel (Inggris), type: rich-text, options: { format: markdown, media: artikel } }
+
   - name: portfolios
     label: Portofolio
     type: collection
@@ -92,6 +113,15 @@ content:
             description: Jelaskan isi gambar untuk pembaca layar.
             type: string
             required: true
+          - { name: altEn, label: Keterangan gambar (Inggris), type: string }
+      - name: en
+        label: Versi Inggris
+        description: Kosongkan semua jika belum diterjemahkan. Jika diisi, isi semuanya.
+        type: object
+        fields:
+          - { name: name, label: Nama project, type: string }
+          - { name: category, label: Kategori, type: string }
+          - { name: description, label: Deskripsi, type: text }
 
   - name: layanan
     label: Layanan
@@ -104,6 +134,13 @@ content:
       - { name: title, label: Nama layanan, type: string, required: true }
       - { name: description, label: Deskripsi, type: text, required: true }
       - { name: order, label: Urutan, type: number, required: true }
+      - name: en
+        label: Versi Inggris
+        description: Kosongkan semua jika belum diterjemahkan. Jika diisi, isi semuanya.
+        type: object
+        fields:
+          - { name: title, label: Nama layanan, type: string }
+          - { name: description, label: Deskripsi, type: text }
 
   - name: testimoni
     label: Testimoni
@@ -117,6 +154,14 @@ content:
       - { name: name, label: Nama, type: string, required: true }
       - { name: role, label: Jabatan, type: string, required: true }
       - { name: order, label: Urutan, type: number, required: true }
+      - name: en
+        label: Versi Inggris
+        description: Kosongkan semua jika belum diterjemahkan. Jika diisi, isi semuanya.
+        type: object
+        fields:
+          - { name: quote, label: Kutipan, type: text }
+          - { name: name, label: Nama, type: string }
+          - { name: role, label: Jabatan, type: string }
 
   - name: situs
     label: Kontak dan deskripsi
@@ -140,3 +185,9 @@ content:
         description: Opsional. Mulai dengan 62, tanpa spasi atau tanda plus.
         type: string
         pattern: "^62[0-9]{8,13}$"
+      - name: en
+        label: Versi Inggris
+        type: object
+        required: true
+        fields:
+          - { name: description, label: Deskripsi, type: text, required: true }

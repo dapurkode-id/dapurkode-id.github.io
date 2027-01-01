@@ -1,0 +1,61 @@
+/** Teks antarmuka berbahasa Indonesia. Bentuknya menjadi acuan untuk en.ts. */
+export const id = {
+  locale: 'id-ID',
+  og: 'id_ID',
+  nama: 'Bahasa Indonesia',
+  kode: 'ID',
+  keBahasaIni: 'ID, baca dalam Bahasa Indonesia',
+  lewati: 'Langsung ke isi',
+  nav: {
+    layanan: 'Layanan',
+    portofolio: 'Portofolio',
+    artikel: 'Artikel',
+    kontak: 'Hubungi kami',
+    menu: 'Menu',
+    temaGelap: 'Tema gelap',
+    beranda: 'Dapur Kode, beranda',
+    utama: 'Utama',
+    kaki: 'Kaki halaman',
+    daftarKontak: 'Kontak',
+  },
+  beranda: {
+    judulHalaman: 'Dapur Kode | Agensi pengembangan perangkat lunak dari Bali',
+    judul: 'Saatnya wujudkan ide Anda menjadi nyata',
+    pengantar:
+      'Ingin memasarkan bisnis melalui website atau membuat sistem bisnis Anda menjadi terdigitalisasi, efektif, dan efisien? Jadikan kami partner Anda dalam mewujudkannya.',
+    lihatPortofolio: 'Lihat portofolio',
+    visi: 'Visi kami mendigitalisasikan usaha mikro, kecil, dan menengah',
+    portofolio: 'Project yang telah kami kerjakan',
+    testimoni: 'Apa yang mereka katakan tentang kami',
+    catatanTestimoni: '',
+  },
+  portofolio: {
+    pengantar: 'Beberapa project yang telah kami kerjakan.',
+    deskripsi: 'Project website dan aplikasi yang telah dikerjakan Dapur Kode bersama kliennya.',
+    klien: 'Klien',
+    waktu: 'Waktu pengerjaan',
+    kategori: 'Kategori',
+    lainnya: 'Project lainnya',
+  },
+  artikel: {
+    pengantar: 'Tentang pengembangan website, aplikasi mobile, SEO, dan digital marketing.',
+    deskripsi: 'Artikel Dapur Kode tentang pengembangan website, aplikasi mobile, SEO, dan digital marketing.',
+    oleh: 'Oleh',
+    daftarIsi: 'Daftar isi',
+    video: 'Video untuk artikel',
+    lainnya: 'Artikel lainnya',
+  },
+  kontak: {
+    judulHalaman: 'Kontak kami | Dapur Kode',
+    judul: 'Ingin membuat website? Hubungi kami.',
+    deskripsi: (alamat: string, email: string): string => `Hubungi Dapur Kode di ${alamat} atau lewat email ${email}.`,
+    email: 'Email',
+    kirimEmail: 'Kirim email',
+    bukaWhatsapp: 'Buka WhatsApp',
+    alamat: 'Alamat',
+    sosial: 'Media sosial',
+  },
+  ajakan: 'Ingin meningkatkan keuntungan Anda? Bermitralah bersama kami.',
+};
+
+export type Teks = typeof id;

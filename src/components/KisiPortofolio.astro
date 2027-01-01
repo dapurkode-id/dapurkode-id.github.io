@@ -1,26 +1,27 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import { formatBulan } from '../konten.ts';
+import type { Bahasa } from '../bahasa.ts';
+import { formatBulan, type Portofolio } from '../konten.ts';
 
 interface Props {
-  portofolio: CollectionEntry<'portfolios'>[];
+  bahasa: Bahasa;
+  portofolio: Portofolio[];
   tingkat?: 'h2' | 'h3';
   /** Tampilkan proyek pertama lebih besar. */
   sorot?: boolean;
 }
 
-const { portofolio, tingkat: Judul = 'h3', sorot = false } = Astro.props;
+const { bahasa, portofolio, tingkat: Judul = 'h3', sorot = false } = Astro.props;
 ---
 
 <ul class:list={{ sorot }}>
-  {portofolio.map(({ id, data }, i) => (
+  {portofolio.map((data, i) => (
     <li>
-      <a href={`/portfolios/${id}`}>
+      <a href={data.href}>
         <Image src={data.cover} alt="" widths={[400, 640, 960]} sizes={sorot && i === 0 ? '(max-width: 1240px) 92vw, 760px' : '(max-width: 719px) 92vw, (max-width: 1240px) 46vw, 560px'} />
         <div>
           <Judul>{data.name}</Judul>
-          <p>{data.client}, {formatBulan(data.projectDate)}</p>
+          <p>{data.client}, {formatBulan(data.projectDate, bahasa)}</p>
         </div>
       </a>
     </li>

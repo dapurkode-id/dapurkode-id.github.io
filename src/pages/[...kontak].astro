@@ -1,32 +1,39 @@
 ---
 import KepalaHalaman from '../components/KepalaHalaman.astro';
 import Tombol from '../components/Tombol.astro';
+import { ambilTeks, daftarBahasa, jalurKontak } from '../bahasa.ts';
 import { ambilSitus } from '../konten.ts';
 import Dasar from '../layouts/Dasar.astro';
 
-const situs = await ambilSitus();
+/** Satu halaman untuk /kontak-kami dan /en/contact. */
+export const getStaticPaths = () =>
+  daftarBahasa.map((bahasa) => ({ params: { kontak: jalurKontak[bahasa].slice(1) }, props: { bahasa } }));
+
+const { bahasa } = Astro.props;
+const { kontak: teks } = ambilTeks(bahasa);
+const situs = await ambilSitus(bahasa);
 ---
 
-<Dasar judul="Kontak kami | Dapur Kode" deskripsi={`Hubungi Dapur Kode di ${situs.address.join(', ')} atau lewat email ${situs.email}.`}>
-  <KepalaHalaman judul="Ingin membuat website? Hubungi kami." />
+<Dasar bahasa={bahasa} alamat={jalurKontak} judul={teks.judulHalaman} deskripsi={teks.deskripsi(situs.address.join(', '), situs.email)}>
+  <KepalaHalaman judul={teks.judul} />
   <div class="bagian lanjutan">
     <dl class="wadah">
       <div>
-        <dt>Email</dt>
-        <dd><p>{situs.email}</p><Tombol href={`mailto:${situs.email}`}>Kirim email</Tombol></dd>
+        <dt>{teks.email}</dt>
+        <dd><p>{situs.email}</p><Tombol href={`mailto:${situs.email}`}>{teks.kirimEmail}</Tombol></dd>
       </div>
       {situs.whatsapp && (
         <div>
           <dt>WhatsApp</dt>
-          <dd><p>+{situs.whatsapp}</p><Tombol href={`https://wa.me/${situs.whatsapp}`} varian="garis">Buka WhatsApp</Tombol></dd>
+          <dd><p>+{situs.whatsapp}</p><Tombol href={`https://wa.me/${situs.whatsapp}`} varian="garis">{teks.bukaWhatsapp}</Tombol></dd>
         </div>
       )}
       <div>
-        <dt>Alamat</dt>
+        <dt>{teks.alamat}</dt>
         <dd><address>{situs.address.map((baris) => <span>{baris}</span>)}</address></dd>
       </div>
       <div>
-        <dt>Media sosial</dt>
+        <dt>{teks.sosial}</dt>
         <dd class="sosial">{situs.social.map((akun) => <a href={akun.url}>{akun.name}</a>)}</dd>
       </div>
     </dl>
