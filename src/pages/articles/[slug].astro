@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Ajakan from '../../components/Ajakan.astro';
 import DaftarArtikel from '../../components/DaftarArtikel.astro';
-import KepalaHalaman from '../../components/KepalaHalaman.astro';
 import { ambilArtikel, formatTanggal } from '../../konten.ts';
 import Dasar from '../../layouts/Dasar.astro';
 
@@ -22,54 +21,73 @@ const { Content, headings } = await render(entri);
 const daftarIsi = headings.filter((h) => h.depth === 2);
 ---
 
-<Dasar judul={`${data.title} | Dapur Kode`} deskripsi={data.description} halaman="artikel" jenis="article" gambar={data.image.src}>
-  <KepalaHalaman judul={data.title}>
-    <p>
-      Oleh <a href={data.author.url}>{data.author.name}</a>
-      {data.publishedAt && <>, <time datetime={data.publishedAt.toISOString()}>{formatTanggal(data.publishedAt)}</time></>}
-    </p>
-  </KepalaHalaman>
-  <div class="bagian">
-    <div class="wadah kisi">
-      <aside>
-        <details open>
+<Dasar judul={`${data.title} | Dapur Kode`} deskripsi={data.description} jenis="article" gambar={data.image.src}>
+  <article class="wadah kisi">
+    <header>
+      <h1>{data.title}</h1>
+      <p>
+        Oleh <a href={data.author.url}>{data.author.name}</a>
+        {data.publishedAt && <>, <time datetime={data.publishedAt.toISOString()}>{formatTanggal(data.publishedAt)}</time></>}
+      </p>
+    </header>
+    <Image class="sampul" src={data.image} alt="" widths={[480, 800, 1248]} sizes="(max-width: 720px) 92vw, 624px" loading="eager" fetchpriority="high" />
+    {daftarIsi.length > 1 && (
+      <nav class="daftar-isi" aria-label="Daftar isi">
+        <details>
           <summary>Daftar isi</summary>
           <ul>{daftarIsi.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </details>
-      </aside>
-      <article class="prosa">
-        <Image src={data.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 760px" loading="eager" />
-        {data.youtube && (
-          <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${data.youtube}`} title={`Video untuk artikel ${data.title}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
-        )}
-        <Content />
-      </article>
+        <script is:inline>
+          document.querySelector('.daftar-isi details').open = matchMedia('(min-width: 1000px)').matches;
+        </script>
+      </nav>
+    )}
+    <div class="prosa">
+      {data.youtube && (
+        <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${data.youtube}`} title={`Video untuk artikel ${data.title}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+      )}
+      <Content />
     </div>
-  </div>
-  <section class="bagian lainnya">
-    <div class="wadah"><h2>Artikel lainnya</h2><DaftarArtikel artikel={lainnya} /></div>
+  </article>
+  <section class="bagian lanjutan">
+    <div class="wadah lainnya"><h2>Artikel lainnya</h2><DaftarArtikel artikel={lainnya} /></div>
   </section>
   <Ajakan />
 </Dasar>
 
 <style>
-  .kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  aside { position: sticky; top: 92px; max-height: calc(100vh - 140px); overflow-y: auto; border: 1px solid var(--garis); }
-  summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
-  aside li { border-top: 1px solid var(--garis); }
-  aside a { display: block; padding: 9px 18px; font-size: 17px; line-height: 1.35; text-decoration: none; }
-  aside a:hover { background: var(--permukaan); text-decoration: underline; }
-  .lainnya { background: var(--permukaan); border-block: 1px solid var(--garis); }
+  .kisi { display: grid; grid-template-columns: minmax(0, var(--lebar-baca)); justify-content: center; gap: 28px; padding-block: clamp(40px, 6vw, 72px) var(--jarak-bagian); }
+  h1 { font-size: var(--judul-artikel); line-height: 1.15; }
+  header p { margin-top: 12px; color: var(--redup); font-size: var(--teks-kecil); }
+  .sampul { width: 100%; border-radius: var(--sudut); }
 
-  .prosa { max-width: 760px; font-size: 19px; line-height: 1.65; }
+  .daftar-isi { border-block: 1px solid var(--garis); font-size: var(--teks-kecil); }
+  summary { padding-block: 12px; font-weight: 600; }
+  .daftar-isi ul { padding-bottom: 12px; }
+  .daftar-isi a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; line-height: 1.4; text-decoration: none; }
+  .daftar-isi a:hover { text-decoration: underline 2px var(--merah); }
+
+  .prosa { line-height: 1.7; }
   .prosa > :global(* + *) { margin-top: 1.1em; }
-  .prosa :global(h2) { margin-top: 1.9em; font-size: 30px; line-height: 1.15; }
-  .prosa :global(h3) { margin-top: 1.6em; }
-  .prosa :global(ol), .prosa :global(ul) { padding-left: 1.5em; }
-  .prosa :global(ul) { list-style: square; }
-  .prosa :global(li::marker) { color: var(--merah); }
-  .prosa :global(pre) { padding: 18px 20px; overflow-x: auto; font: 15px/1.6 var(--mono); }
-  .prosa :global(:not(pre) > code) { padding: 0.1em 0.35em; background: var(--permukaan); font: 0.85em var(--mono); overflow-wrap: anywhere; }
+  .prosa :global(h2) { margin-top: 2em; font-size: var(--judul-3); line-height: 1.3; letter-spacing: 0; }
+  .prosa :global(h3) { margin-top: 1.6em; font-size: var(--teks); }
+  .prosa :global(h2 + *), .prosa :global(h3 + *) { margin-top: 0.5em; }
+  .prosa :global(ol), .prosa :global(ul) { padding-left: 1.4em; }
+  .prosa :global(ul) { list-style: disc; }
+  .prosa :global(li + li) { margin-top: 0.4em; }
+  .prosa :global(a) { overflow-wrap: anywhere; }
+  .prosa :global(pre) { padding: 16px 18px; overflow-x: auto; border: 1px solid var(--garis); border-radius: var(--sudut); font-family: var(--kode); font-size: var(--teks-kode); line-height: 1.6; }
+  .prosa :global(pre code) { font: inherit; }
+  .prosa :global(:not(pre) > code) { padding: 0.1em 0.3em; background: var(--permukaan); border-radius: 3px; font-family: var(--kode); font-size: 0.9em; overflow-wrap: anywhere; }
   .video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
-  @media (max-width: 900px) { .kisi { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; } }
+
+  .lainnya { display: grid; gap: 24px; max-width: calc(var(--lebar-baca) + 2 * var(--jarak-tepi)); }
+
+  @media (min-width: 1000px) {
+    .kisi { grid-template-columns: 240px minmax(0, var(--lebar-baca)) 1fr; column-gap: 72px; justify-content: start; }
+    header, .sampul, .prosa { grid-column: 2; }
+    .daftar-isi { grid-column: 1; grid-row: 1 / span 3; align-self: start; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; border: 0; }
+    .daftar-isi a { min-height: 36px; }
+    .lainnya { grid-template-columns: 240px minmax(0, var(--lebar-baca)); gap: 72px; max-width: calc(var(--lebar-halaman) + 2 * var(--jarak-tepi)); }
+  }
 </style>

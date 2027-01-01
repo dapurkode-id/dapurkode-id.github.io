@@ -7,40 +7,38 @@ import Dasar from '../layouts/Dasar.astro';
 const situs = await ambilSitus();
 ---
 
-<Dasar judul="Kontak kami | Dapur Kode" deskripsi={`Hubungi Dapur Kode di ${situs.address.join(', ')} atau lewat email ${situs.email}.`} halaman="kontak">
+<Dasar judul="Kontak kami | Dapur Kode" deskripsi={`Hubungi Dapur Kode di ${situs.address.join(', ')} atau lewat email ${situs.email}.`}>
   <KepalaHalaman judul="Ingin membuat website? Hubungi kami." />
-  <div class="bagian">
-    <ul class="wadah kisi">
-      <li>
-        <h2>Email</h2>
-        <p>{situs.email}</p>
-        <Tombol href={`mailto:${situs.email}`}>Kirim email</Tombol>
-      </li>
+  <div class="bagian lanjutan">
+    <dl class="wadah">
+      <div>
+        <dt>Email</dt>
+        <dd><p>{situs.email}</p><Tombol href={`mailto:${situs.email}`}>Kirim email</Tombol></dd>
+      </div>
       {situs.whatsapp && (
-        <li>
-          <h2>WhatsApp</h2>
-          <p>+{situs.whatsapp}</p>
-          <Tombol href={`https://wa.me/${situs.whatsapp}`}>Buka WhatsApp</Tombol>
-        </li>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><p>+{situs.whatsapp}</p><Tombol href={`https://wa.me/${situs.whatsapp}`} varian="garis">Buka WhatsApp</Tombol></dd>
+        </div>
       )}
-      <li>
-        <h2>Alamat</h2>
-        <address>{situs.address.map((baris) => <span>{baris}</span>)}</address>
-      </li>
-      <li>
-        <h2>Media sosial</h2>
-        {situs.social.map((akun) => <a href={akun.url}>{akun.name}</a>)}
-      </li>
-    </ul>
+      <div>
+        <dt>Alamat</dt>
+        <dd><address>{situs.address.map((baris) => <span>{baris}</span>)}</address></dd>
+      </div>
+      <div>
+        <dt>Media sosial</dt>
+        <dd class="sosial">{situs.social.map((akun) => <a href={akun.url}>{akun.name}</a>)}</dd>
+      </div>
+    </dl>
   </div>
 </Dasar>
 
 <style>
-  .kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; }
-  li { display: grid; gap: 12px; align-content: start; justify-items: start; padding-top: 20px; border-top: 1px solid var(--hitam); }
-  h2 { font-size: 24px; letter-spacing: 0; }
+  dl > div { display: grid; gap: 8px 32px; padding-block: 28px; border-top: 1px solid var(--garis); }
+  dt { font-family: var(--judul); font-size: var(--judul-3); font-weight: 600; line-height: 1.4; }
+  dd { display: grid; gap: 12px; justify-items: start; }
   p { overflow-wrap: anywhere; }
-  address { font-style: normal; }
-  address span { display: block; }
-  li > a:not(:global(.tombol)) { display: inline-flex; align-items: center; min-height: 32px; }
+  .sosial { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .sosial a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (min-width: 720px) { dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .sosial { margin-top: -8px; } }
 </style>

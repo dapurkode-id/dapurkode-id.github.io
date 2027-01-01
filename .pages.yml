@@ -103,7 +103,6 @@ content:
     fields:
       - { name: title, label: Nama layanan, type: string, required: true }
       - { name: description, label: Deskripsi, type: text, required: true }
-      - { name: glyph, label: Simbol, type: select, required: true, options: { values: ["<", "/", ">"] } }
       - { name: order, label: Urutan, type: number, required: true }
 
   - name: testimoni

@@ -7,46 +7,63 @@ export interface WarnaGsm {
 
 /** Adapter dari warna GSM ke token antarmuka. Warna netral adalah pelengkap web, bukan bagian GSM. */
 export function buatToken(gsm: WarnaGsm) {
+  const merek = { oranye: gsm.token.oranye, merah: gsm.token.merah, 'tinta-oranye': gsm.turunan.hitam };
   return {
-    oranye: gsm.token.oranye,
-    merah: gsm.token.merah,
-    hitam: gsm.turunan.hitam,
-    putih: '#FFFFFF',
-    permukaan: '#F4F3F3',
-    garis: '#DAD7D7',
-    'garis-gelap': '#4A4546',
-    redup: '#5E585A',
-    'redup-gelap': '#BDB7B8',
+    terang: {
+      ...merek,
+      latar: '#FFFFFF',
+      permukaan: '#F4F3F3',
+      tinta: gsm.turunan.hitam,
+      redup: '#5E585A',
+      garis: '#DAD7D7',
+    },
+    gelap: {
+      ...merek,
+      latar: '#1A1718',
+      permukaan: gsm.turunan.hitam,
+      tinta: '#EDEAEA',
+      redup: '#B5AEAF',
+      garis: '#453F41',
+    },
   };
 }
 
-export type Token = ReturnType<typeof buatToken>;
+export type Tema = ReturnType<typeof buatToken>;
+export type Token = Tema['terang'];
 
 const AA_TEKS = 4.5;
-const AA_JUDUL = 3;
+const AA_PENANDA = 3;
 
-/** Pasangan teks dan latar yang dipakai komponen. Teks putih di atas merah hanya untuk judul besar. */
-const pasangan: readonly [teks: keyof Token, latar: keyof Token, minimum: number][] = [
-  ['hitam', 'putih', AA_TEKS],
-  ['hitam', 'oranye', AA_TEKS],
-  ['hitam', 'permukaan', AA_TEKS],
-  ['putih', 'hitam', AA_TEKS],
-  ['oranye', 'hitam', AA_TEKS],
-  ['redup', 'putih', AA_TEKS],
+/** Pasangan warna yang dipakai komponen, diperiksa di kedua tema. */
+const pasangan: readonly [depan: keyof Token, belakang: keyof Token, minimum: number][] = [
+  ['tinta', 'latar', AA_TEKS],
+  ['tinta', 'permukaan', AA_TEKS],
+  ['redup', 'latar', AA_TEKS],
   ['redup', 'permukaan', AA_TEKS],
-  ['redup-gelap', 'hitam', AA_TEKS],
-  ['putih', 'merah', AA_JUDUL],
+  ['latar', 'redup', AA_TEKS],
+  ['tinta-oranye', 'oranye', AA_TEKS],
+  ['merah', 'latar', AA_PENANDA],
+  ['merah', 'permukaan', AA_PENANDA],
 ];
 
-export function periksaKontras(token: Token): void {
-  for (const [teks, latar, minimum] of pasangan) {
-    const rasio = kontras(token[teks], token[latar]);
-    if (rasio < minimum) {
-      throw new Error(`Kontras ${teks} di atas ${latar} hanya ${rasio.toFixed(2)}:1, minimum ${minimum}:1.`);
+export function periksaKontras(tema: Tema): void {
+  for (const [nama, token] of Object.entries(tema)) {
+    for (const [depan, belakang, minimum] of pasangan) {
+      const rasio = kontras(token[depan], token[belakang]);
+      if (rasio < minimum) {
+        throw new Error(`Tema ${nama}: kontras ${depan} di atas ${belakang} hanya ${rasio.toFixed(2)}:1, minimum ${minimum}:1.`);
+      }
     }
   }
 }
 
-export function tokenKeCss(token: Token): string {
-  return `:root{${Object.entries(token).map(([nama, nilai]) => `--${nama}:${nilai}`).join(';')}}`;
+/** Tema mengikuti perangkat, kecuali pengunjung memilih sendiri lewat data-tema. */
+export function temaKeCss({ terang, gelap }: Tema): string {
+  const isi = (skema: 'light' | 'dark', token: Token) =>
+    `{color-scheme:${skema};${Object.entries(token).map(([nama, nilai]) => `--${nama}:${nilai}`).join(';')}}`;
+  return [
+    `:root${isi('light', terang)}`,
+    `@media (prefers-color-scheme:dark){:root:not([data-tema=terang])${isi('dark', gelap)}}`,
+    `:root[data-tema=gelap]${isi('dark', gelap)}`,
+  ].join('');
 }

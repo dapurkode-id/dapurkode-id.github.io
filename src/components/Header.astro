@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Tombol from './Tombol.astro';
+import TombolTema from './TombolTema.astro';
 import { navigasi } from '../navigasi.ts';
 
 const jalur = Astro.url.pathname;
@@ -9,15 +10,16 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
 
 <header>
   <div class="wadah baris">
-    <a class="beranda" href="/" aria-label="Dapur Kode, beranda"><Logo tinggi={42} /></a>
+    <a class="beranda" href="/" aria-label="Dapur Kode, beranda"><Logo tinggi={40} /></a>
     <nav class="lebar" aria-label="Utama">
       <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
     </nav>
-    <Tombol href="/kontak-kami">Hubungi kami</Tombol>
+    <TombolTema />
+    <div class="lebar"><Tombol href="/kontak-kami" varian="garis">Hubungi kami</Tombol></div>
     <details>
       <summary>Menu</summary>
       <nav aria-label="Menu">
-        <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
+        <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}<li><a href="/kontak-kami" aria-current={aktif('/kontak-kami')}>Hubungi kami</a></li></ul>
       </nav>
     </details>
   </div>
@@ -36,32 +38,25 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
 </script>
 
 <style>
-  header { position: sticky; top: 0; z-index: 5; background: var(--putih); border-bottom: 1px solid var(--hitam); }
-  .baris { display: flex; align-items: center; gap: 32px; min-height: 68px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--latar); border-bottom: 1px solid var(--garis); }
+  .baris { display: flex; align-items: center; gap: 12px; min-height: 64px; }
   .beranda { margin-right: auto; }
+  .lebar { display: none; }
   .lebar ul { display: flex; gap: 4px; }
-  .lebar a {
+  .lebar li a {
     display: flex; align-items: center; height: 44px; padding-inline: 14px; text-decoration: none;
-    border-bottom: 2px solid transparent; transition: border-color 0.15s;
+    border-block: 2px solid transparent; transition: border-color 0.15s;
   }
-  .lebar a:hover, .lebar a[aria-current] { border-color: var(--merah); }
-  details { display: none; }
-  summary { display: flex; align-items: center; min-height: 48px; padding-inline: 14px; border: 1px solid var(--hitam); cursor: pointer; font-weight: 500; list-style: none; }
+  .lebar li a:hover, .lebar li a[aria-current] { border-bottom-color: var(--merah); }
+  summary { display: flex; align-items: center; min-height: var(--sasaran); padding-inline: 16px; margin-right: -16px; font-weight: 600; list-style: none; }
+  summary:focus-visible { outline-offset: -3px; }
   summary::-webkit-details-marker { display: none; }
-  details[open] summary { background: var(--oranye); }
-  details nav { position: absolute; inset: 100% 0 auto; background: var(--putih); border-block: 1px solid var(--hitam); }
-  details a { display: block; padding: 14px clamp(18px, 4vw, 40px); border-top: 1px solid var(--garis); font-size: 20px; text-decoration: none; }
-  details li:first-child a { border-top: 0; }
-  details a[aria-current] { box-shadow: inset 4px 0 var(--merah); }
-  @media (max-width: 900px) {
-    .baris { gap: 10px; }
-    .lebar { display: none; }
-    details { display: block; }
-  }
-  .baris :global(.tombol) { flex: none; }
-  @media (max-width: 420px) { .baris :global(.tombol) { padding-inline: 14px; } }
-  @media (max-width: 375px) {
-    .baris { gap: 6px; }
-    .baris :global(.tombol), summary { padding-inline: 8px; font-size: 16px; }
+  details[open] summary { text-decoration: underline 2px var(--merah); text-underline-offset: 0.3em; }
+  details nav { position: absolute; inset: 100% 0 auto; padding-block: 8px; background: var(--latar); border-block: 1px solid var(--garis); }
+  details a { display: flex; align-items: center; min-height: 52px; padding-inline: var(--jarak-tepi); text-decoration: none; }
+  details a[aria-current] { font-weight: 700; }
+  @media (min-width: 720px) {
+    .lebar { display: block; }
+    details { display: none; }
   }
 </style>

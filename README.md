@@ -9,11 +9,15 @@ Butuh Node 22.23.4 atau lebih baru.
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm test         # kontras, token warna, dan kecocokan CMS
+npm test         # kontras, kecocokan DESIGN.md, dan kecocokan CMS
 npm run check    # tipe dan skema konten
 npm run build    # hasil statis di dist/
 npm run test:dist # tautan, canonical, dan alamat lama di dist/
 ```
+
+## Aturan desain
+
+`DESIGN.md` adalah acuan tampilan: warna, huruf, jarak, komponen, dan hal yang tidak dipakai. Nilainya dijaga tetap sama dengan kode oleh `tests/desain.test.ts`. Jika kenyamanan membaca bertentangan dengan aturan merek, kenyamanan membaca yang menang.
 
 ## Aturan merek
 

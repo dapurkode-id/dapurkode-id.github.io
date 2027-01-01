@@ -4,14 +4,10 @@ import KisiPortofolio from '../../components/KisiPortofolio.astro';
 import { ambilPortofolio } from '../../konten.ts';
 import Dasar from '../../layouts/Dasar.astro';
 
-const deskripsi = 'Project website, aplikasi, dan e-book yang telah dikerjakan Dapur Kode bersama kliennya.';
+const deskripsi = 'Project website dan aplikasi yang telah dikerjakan Dapur Kode bersama kliennya.';
 ---
 
-<Dasar judul="Portofolio | Dapur Kode" deskripsi={deskripsi} halaman="portofolio">
+<Dasar judul="Portofolio | Dapur Kode" deskripsi={deskripsi}>
   <KepalaHalaman judul="Portofolio"><p>Beberapa project yang telah kami kerjakan.</p></KepalaHalaman>
-  <div class="bagian"><div class="wadah"><KisiPortofolio portofolio={await ambilPortofolio()} tingkat="h2" /></div></div>
+  <div class="bagian lanjutan"><div class="wadah"><KisiPortofolio portofolio={await ambilPortofolio()} tingkat="h2" sorot /></div></div>
 </Dasar>
-
-<style>
-  .bagian { display: flow-root; padding-top: 0; background: var(--permukaan); border-bottom: 1px solid var(--garis); }
-</style>

@@ -1,7 +1,7 @@
 ---
 interface Props {
   href: string;
-  varian?: 'utama' | 'garis' | 'terang';
+  varian?: 'utama' | 'garis';
 }
 
 const { href, varian = 'utama' } = Astro.props;
@@ -11,14 +11,11 @@ const { href, varian = 'utama' } = Astro.props;
 
 <style>
   .tombol {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px;
-    font-weight: 500; line-height: 1.3; text-align: center; text-decoration: none; border: 1px solid var(--hitam);
-    transition: background-color 0.15s, color 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; min-height: var(--sasaran); padding: 8px 22px;
+    font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; color: var(--tinta);
+    border: 1px solid var(--tinta); border-radius: var(--sudut); transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
-  .utama { background: var(--hitam); color: var(--putih); }
-  .utama:hover { background: var(--putih); color: var(--hitam); }
-  .garis { color: var(--hitam); }
-  .garis:hover { background: var(--hitam); color: var(--putih); }
-  .terang { background: var(--putih); color: var(--hitam); border-color: var(--putih); }
-  .terang:hover { background: var(--hitam); color: var(--putih); border-color: var(--hitam); }
+  .utama { background: var(--oranye); border-color: var(--oranye); color: var(--tinta-oranye); }
+  .tombol:hover { background: var(--tinta); border-color: var(--tinta); color: var(--latar); }
+  .tombol:active { background: var(--redup); border-color: var(--redup); color: var(--latar); }
 </style>
