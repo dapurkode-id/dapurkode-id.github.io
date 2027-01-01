@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import PitaOrnamen from './PitaOrnamen.astro';
 import { ambilTeks, navigasi, type Bahasa } from '../bahasa.ts';
 import type { Situs } from '../konten.ts';
 
@@ -26,11 +27,12 @@ const { nav } = ambilTeks(bahasa);
       {situs.social.map((akun) => <li><a href={akun.url}>{akun.name}</a></li>)}
     </ul>
   </div>
+  <PitaOrnamen />
 </footer>
 
 <style>
-  footer { padding-block: 48px; font-size: var(--teks-kecil); }
-  .kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 24px; }
+  footer { padding-top: 48px; font-size: var(--teks-kecil); }
+  .kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 24px; margin-bottom: 40px; }
   .identitas { grid-column: 1 / -1; display: grid; gap: 8px; justify-items: start; }
   address { color: var(--redup); }
   li a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; overflow-wrap: anywhere; }

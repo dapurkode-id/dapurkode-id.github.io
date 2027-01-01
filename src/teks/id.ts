@@ -25,6 +25,8 @@ export const id = {
       'Ingin memasarkan bisnis melalui website atau membuat sistem bisnis Anda menjadi terdigitalisasi, efektif, dan efisien? Jadikan kami partner Anda dalam mewujudkannya.',
     lihatPortofolio: 'Lihat portofolio',
     visi: 'Visi kami mendigitalisasikan usaha mikro, kecil, dan menengah',
+    altKasir: 'Halaman penjualan aplikasi kasir Bizmart dengan daftar barang dan total belanja',
+    ketKasir: 'Aplikasi kasir yang kami buat untuk Toko Bizmart.',
     portofolio: 'Project yang telah kami kerjakan',
     testimoni: 'Apa yang mereka katakan tentang kami',
     catatanTestimoni: '',
@@ -54,6 +56,7 @@ export const id = {
     bukaWhatsapp: 'Buka WhatsApp',
     alamat: 'Alamat',
     sosial: 'Media sosial',
+    altMeja: 'Logo Dapur Kode di meja putih bersama papan ketik, buku catatan, dan kopi',
   },
   ajakan: 'Ingin meningkatkan keuntungan Anda? Bermitralah bersama kami.',
 };

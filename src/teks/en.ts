@@ -27,6 +27,8 @@ export const en: Teks = {
       'Want to market your business with a website, or move your business systems online so they run effectively and efficiently? Let us be your partner in making it happen.',
     lihatPortofolio: 'See our portfolio',
     visi: 'Our vision is to digitalise micro, small, and medium businesses',
+    altKasir: 'Sales page of the Bizmart point of sale app, with an item list and order total',
+    ketKasir: 'The point of sale app we built for the Bizmart store.',
     portofolio: 'Projects we have worked on',
     testimoni: 'What our clients say about us',
     catatanTestimoni: 'Translated from Indonesian.',
@@ -56,6 +58,7 @@ export const en: Teks = {
     bukaWhatsapp: 'Open WhatsApp',
     alamat: 'Address',
     sosial: 'Social media',
+    altMeja: 'Dapur Kode logo on a white desk with a keyboard, notebook, and coffee',
   },
   ajakan: 'Want to grow your profits? Partner with us.',
 };

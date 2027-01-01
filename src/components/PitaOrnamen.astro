@@ -1,0 +1,10 @@
+---
+import OrnamenSvg from '../assets/brand/ornamen.svg';
+---
+
+<div class="pita" aria-hidden="true" style={`--pola:url("${OrnamenSvg.src}")`}></div>
+
+<style>
+  /* Separuh atas ornamen berjajar, seperti tepi kain. */
+  .pita { --lebar: clamp(96px, 12vw, 144px); height: calc(var(--lebar) / 2); background: var(--oranye); -webkit-mask: var(--pola) top center / var(--lebar) repeat-x; mask: var(--pola) top center / var(--lebar) repeat-x; }
+</style>

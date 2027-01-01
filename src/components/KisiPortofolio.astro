@@ -22,6 +22,7 @@ const { bahasa, portofolio, tingkat: Judul = 'h3', sorot = false } = Astro.props
         <div>
           <Judul>{data.name}</Judul>
           <p>{data.client}, {formatBulan(data.projectDate, bahasa)}</p>
+          {sorot && i === 0 && <p class="uraian">{data.description}</p>}
         </div>
       </a>
     </li>
@@ -40,12 +41,13 @@ const { bahasa, portofolio, tingkat: Judul = 'h3', sorot = false } = Astro.props
   h2, h3 { font-size: var(--judul-3); line-height: 1.3; letter-spacing: 0; }
   a:hover :is(h2, h3) { text-decoration: underline 2px var(--merah); text-underline-offset: 0.2em; }
   p { color: var(--redup); font-size: var(--teks-kecil); line-height: 1.5; }
+  .uraian { margin-top: 8px; color: var(--tinta); font-size: var(--teks); line-height: 1.6; }
   @media (min-width: 720px) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sorot li:first-child { grid-column: 1 / -1; }
   }
   @media (min-width: 1000px) {
-    .sorot li:first-child a { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+    .sorot li:first-child a { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
     .sorot li:first-child :is(h2, h3) { font-size: var(--judul-2); line-height: 1.2; }
   }
 </style>
