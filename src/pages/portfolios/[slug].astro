@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
+import Ajakan from '../../components/Ajakan.astro';
 import KepalaHalaman from '../../components/KepalaHalaman.astro';
 import KisiPortofolio from '../../components/KisiPortofolio.astro';
 import { ambilPortofolio, formatBulan } from '../../konten.ts';
@@ -36,6 +37,7 @@ const { data, lainnya } = Astro.props;
   <section class="bagian lainnya">
     <div class="wadah"><h2>Project lainnya</h2><KisiPortofolio portofolio={lainnya} /></div>
   </section>
+  <Ajakan />
 </Dasar>
 
 <style>

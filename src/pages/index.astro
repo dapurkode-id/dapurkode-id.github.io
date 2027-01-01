@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Ajakan from '../components/Ajakan.astro';
 import DaftarArtikel from '../components/DaftarArtikel.astro';
 import KisiPortofolio from '../components/KisiPortofolio.astro';
 import Ornamen from '../components/Ornamen.astro';
@@ -94,13 +95,7 @@ const perintah: [Perintah, ...Perintah[]] = [
     </div>
   </section>
 
-  <section class="bagian ajakan" id="kontak" data-bagian-halaman="kontak">
-    <Ornamen gaya="garis" />
-    <div class="wadah">
-      <h2>Ingin meningkatkan keuntungan Anda? Bermitralah bersama kami.</h2>
-      <Tombol href={`mailto:${situs.email}`} varian="terang">Kirim email ke {situs.email}</Tombol>
-    </div>
-  </section>
+  <Ajakan id="kontak" data-bagian-halaman="kontak" />
 </Dasar>
 
 <style>
@@ -132,11 +127,6 @@ const perintah: [Perintah, ...Perintah[]] = [
   strong { display: block; color: var(--oranye); }
   .daftar-testimoni span { color: var(--redup-gelap); font-size: 17px; }
 
-  .ajakan { position: relative; overflow: hidden; background: var(--merah); color: var(--putih); --fokus: var(--putih); }
-  .ajakan .wadah { position: relative; display: grid; gap: 32px; justify-items: start; }
-  .ajakan h2 { max-width: 15em; }
-  .ajakan :global(.ornamen) { width: 560px; right: -130px; top: 50%; translate: 0 -50%; }
-
   @media (max-width: 900px) {
     .kisi, .visi, .daftar-layanan, .daftar-testimoni { grid-template-columns: minmax(0, 1fr); }
     .hero :global(.ornamen) { top: auto; bottom: -300px; right: -200px; translate: none; }
@@ -147,5 +137,5 @@ const perintah: [Perintah, ...Perintah[]] = [
     .daftar-testimoni li { gap: 16px; padding: 24px 0; border-left: 0; }
     .daftar-testimoni li + li { border-top: 1px solid var(--garis-gelap); }
   }
-  @media (max-width: 600px) { .aksi :global(.tombol) { flex: 1; } }
+  @media (max-width: 600px) { .aksi :global(.tombol) { flex: 1 0 auto; padding-inline: 12px; } }
 </style>

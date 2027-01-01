@@ -93,5 +93,11 @@ const { perintah, lokasi } = Astro.props;
   label { color: var(--oranye); font-weight: 700; }
   input { flex: 1; height: 52px; background: none; border: 0; outline: 0; color: inherit; font: 16px var(--mono); caret-color: var(--oranye); }
   input::placeholder { color: var(--redup-gelap); opacity: 1; }
-  @media (max-width: 600px) { button { font-size: 13px; } }
+  /* Di ponsel cukup tombol perintah: lebih ringkas dan tidak memanggil papan ketik. */
+  @media (max-width: 600px) {
+    .terminal { min-height: 0; }
+    .tombol-perintah { grid-auto-columns: auto; }
+    button { font-size: 13px; }
+    form { display: none; }
+  }
 </style>

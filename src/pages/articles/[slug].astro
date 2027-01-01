@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Ajakan from '../../components/Ajakan.astro';
 import DaftarArtikel from '../../components/DaftarArtikel.astro';
 import KepalaHalaman from '../../components/KepalaHalaman.astro';
 import { ambilArtikel, formatTanggal } from '../../konten.ts';
@@ -48,6 +49,7 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
   <section class="bagian lainnya">
     <div class="wadah"><h2>Artikel lainnya</h2><DaftarArtikel artikel={lainnya} /></div>
   </section>
+  <Ajakan />
 </Dasar>
 
 <style>
