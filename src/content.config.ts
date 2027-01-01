@@ -27,7 +27,6 @@ const layanan = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    glyph: z.enum(['<', '/', '>']),
     order: z.number().int(),
   }),
 });

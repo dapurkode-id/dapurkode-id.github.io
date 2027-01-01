@@ -18,10 +18,10 @@ export const getStaticPaths = (async () => {
 const { data, lainnya } = Astro.props;
 ---
 
-<Dasar judul={`${data.name} | Dapur Kode`} deskripsi={data.description} halaman="portofolio" jenis="article" gambar={data.cover.src}>
+<Dasar judul={`${data.name} | Dapur Kode`} deskripsi={data.description} jenis="article" gambar={data.cover.src}>
   <KepalaHalaman judul={data.name}><p>{data.description}</p></KepalaHalaman>
-  <div class="bagian">
-    <div class="wadah kisi">
+  <div class="bagian lanjutan">
+    <div class="wadah">
       <dl>
         <div><dt>Klien</dt><dd>{data.client}</dd></div>
         <div><dt>Waktu pengerjaan</dt><dd>{formatBulan(data.projectDate)}</dd></div>
@@ -29,25 +29,23 @@ const { data, lainnya } = Astro.props;
       </dl>
       <div class="galeri">
         {data.images.map((gambar, i) => (
-          <Image src={gambar.src} alt={gambar.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 840px" loading={i === 0 ? 'eager' : 'lazy'} />
+          <Image src={gambar.src} alt={gambar.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1240px) 92vw, 1160px" loading={i === 0 ? 'eager' : 'lazy'} />
         ))}
       </div>
     </div>
   </div>
-  <section class="bagian lainnya">
-    <div class="wadah"><h2>Project lainnya</h2><KisiPortofolio portofolio={lainnya} /></div>
+  <section class="bagian lanjutan">
+    <div class="wadah lainnya"><h2>Project lainnya</h2><KisiPortofolio portofolio={lainnya} /></div>
   </section>
   <Ajakan />
 </Dasar>
 
 <style>
-  .kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-  dl { margin: 0; border-bottom: 1px solid var(--garis); position: sticky; top: 92px; }
-  dl div { padding-block: 16px; border-top: 1px solid var(--garis); }
-  dt { color: var(--redup); font-size: 17px; }
-  dd { margin: 0; font-weight: 700; }
-  .galeri { display: grid; gap: 24px; }
-  .galeri :global(img) { width: 100%; border: 1px solid var(--garis); }
-  .lainnya { background: var(--permukaan); border-block: 1px solid var(--garis); }
-  @media (max-width: 900px) { .kisi { grid-template-columns: minmax(0, 1fr); } dl { position: static; } }
+  dl { display: grid; gap: 16px 32px; margin-bottom: var(--jarak-isi); }
+  dt { color: var(--redup); font-size: var(--teks-kecil); }
+  dd { font-weight: 600; }
+  .galeri { display: grid; gap: 32px; }
+  .galeri :global(img) { width: 100%; border: 1px solid var(--garis); border-radius: var(--sudut); }
+  .lainnya { display: grid; gap: var(--jarak-isi); }
+  @media (min-width: 720px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

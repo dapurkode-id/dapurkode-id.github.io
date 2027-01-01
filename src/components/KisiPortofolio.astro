@@ -6,16 +6,18 @@ import { formatBulan } from '../konten.ts';
 interface Props {
   portofolio: CollectionEntry<'portfolios'>[];
   tingkat?: 'h2' | 'h3';
+  /** Tampilkan proyek pertama lebih besar. */
+  sorot?: boolean;
 }
 
-const { portofolio, tingkat: Judul = 'h3' } = Astro.props;
+const { portofolio, tingkat: Judul = 'h3', sorot = false } = Astro.props;
 ---
 
-<ul>
-  {portofolio.map(({ id, data }) => (
+<ul class:list={{ sorot }}>
+  {portofolio.map(({ id, data }, i) => (
     <li>
       <a href={`/portfolios/${id}`}>
-        <Image src={data.cover} alt="" widths={[400, 640, 960]} sizes="(max-width: 600px) 92vw, (max-width: 1240px) 48vw, 580px" />
+        <Image src={data.cover} alt="" widths={[400, 640, 960]} sizes={sorot && i === 0 ? '(max-width: 1240px) 92vw, 760px' : '(max-width: 719px) 92vw, (max-width: 1240px) 46vw, 560px'} />
         <div>
           <Judul>{data.name}</Judul>
           <p>{data.client}, {formatBulan(data.projectDate)}</p>
@@ -26,16 +28,23 @@ const { portofolio, tingkat: Judul = 'h3' } = Astro.props;
 </ul>
 
 <style>
-  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: clamp(28px, 4vw, 48px); }
-  li { grid-column: span 2; }
-  li:nth-child(5n + 1), li:nth-child(5n + 2) { grid-column: span 3; }
-  a { display: flex; flex-direction: column; height: 100%; background: var(--putih); border: 1px solid var(--garis); text-decoration: none; transition: border-color 0.15s; }
-  a:hover { border-color: var(--hitam); }
-  a :global(img) { width: 100%; aspect-ratio: 1100 / 532; object-fit: cover; object-position: top; border-bottom: 1px solid var(--garis); }
-  div { display: grid; gap: 4px; padding: 18px 20px 20px; }
-  h2, h3 { font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+  ul { display: grid; gap: 40px 32px; }
+  a { display: grid; gap: 16px; align-content: start; text-decoration: none; }
+  a :global(img) {
+    width: 100%; aspect-ratio: 1100 / 532; object-fit: cover; object-position: top;
+    border: 1px solid var(--garis); border-radius: var(--sudut); transition: border-color 0.15s;
+  }
+  a:hover :global(img) { border-color: var(--hitam); }
+  div { display: grid; gap: 4px; }
+  h2, h3 { font-size: var(--judul-3); line-height: 1.3; letter-spacing: 0; }
   a:hover :is(h2, h3) { text-decoration: underline 2px var(--merah); text-underline-offset: 0.2em; }
-  p { color: var(--redup); font-size: 17px; line-height: 1.4; }
-  @media (max-width: 900px) { li, li:nth-child(5n + 1), li:nth-child(5n + 2) { grid-column: span 3; } li:nth-child(5n + 1) { grid-column: span 6; } }
-  @media (max-width: 600px) { li, li:nth-child(n) { grid-column: span 6; } }
+  p { color: var(--redup); font-size: var(--teks-kecil); line-height: 1.5; }
+  @media (min-width: 720px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sorot li:first-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .sorot li:first-child a { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+    .sorot li:first-child :is(h2, h3) { font-size: var(--judul-2); line-height: 1.2; }
+  }
 </style>

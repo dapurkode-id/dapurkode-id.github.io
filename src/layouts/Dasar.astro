@@ -1,10 +1,9 @@
 ---
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '@fontsource-variable/jost/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import StatusBar from '../components/StatusBar.astro';
 import { ambilSitus } from '../konten.ts';
 import { ambilGsm } from '../design/gsm.ts';
 import { buatToken, periksaKontras, tokenKeCss } from '../design/tokens.ts';
@@ -12,13 +11,12 @@ import { buatToken, periksaKontras, tokenKeCss } from '../design/tokens.ts';
 interface Props {
   judul: string;
   deskripsi?: string;
-  halaman: string;
   jenis?: 'website' | 'article';
   gambar?: string;
   indeks?: boolean;
 }
 
-const { judul, deskripsi, halaman, jenis = 'website', gambar = '/og.jpg', indeks = true } = Astro.props;
+const { judul, deskripsi, jenis = 'website', gambar = '/og.jpg', indeks = true } = Astro.props;
 const situs = await ambilSitus();
 
 const token = buatToken(await ambilGsm('warna'));
@@ -37,7 +35,7 @@ const gambarOg = new URL(gambar, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{judul}</title>
     <meta name="description" content={keterangan} />
-    <meta name="theme-color" content={token.oranye} />
+    <meta name="theme-color" content={token.putih} />
     {indeks ? <link rel="canonical" href={kanonis} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -57,6 +55,5 @@ const gambarOg = new URL(gambar, Astro.site).href;
     <Header />
     <main id="isi"><slot /></main>
     <Footer situs={situs} />
-    <StatusBar halaman={halaman} />
   </body>
 </html>

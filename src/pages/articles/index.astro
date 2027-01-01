@@ -7,11 +7,7 @@ import Dasar from '../../layouts/Dasar.astro';
 const deskripsi = 'Artikel Dapur Kode tentang pengembangan website, aplikasi mobile, SEO, dan digital marketing.';
 ---
 
-<Dasar judul="Artikel | Dapur Kode" deskripsi={deskripsi} halaman="artikel">
+<Dasar judul="Artikel | Dapur Kode" deskripsi={deskripsi}>
   <KepalaHalaman judul="Artikel"><p>Tentang pengembangan website, aplikasi mobile, SEO, dan digital marketing.</p></KepalaHalaman>
-  <div class="bagian"><div class="wadah"><DaftarArtikel artikel={await ambilArtikel()} tingkat="h2" /></div></div>
+  <div class="bagian lanjutan"><div class="wadah"><DaftarArtikel artikel={await ambilArtikel()} tingkat="h2" /></div></div>
 </Dasar>
-
-<style>
-  .bagian { padding-top: 0; }
-</style>

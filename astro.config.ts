@@ -6,6 +6,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [sitemap()],
-  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
+  markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
   redirects: { '/articles/page/2': '/articles' },
 });

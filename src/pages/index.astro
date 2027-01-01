@@ -4,7 +4,6 @@ import Ajakan from '../components/Ajakan.astro';
 import DaftarArtikel from '../components/DaftarArtikel.astro';
 import KisiPortofolio from '../components/KisiPortofolio.astro';
 import Ornamen from '../components/Ornamen.astro';
-import Terminal, { type Perintah } from '../components/Terminal.astro';
 import Tombol from '../components/Tombol.astro';
 import { ambilArtikel, ambilPortofolio, ambilSitus } from '../konten.ts';
 import Dasar from '../layouts/Dasar.astro';
@@ -14,68 +13,45 @@ const portofolio = await ambilPortofolio();
 const artikel = await ambilArtikel();
 const layanan = (await getCollection('layanan')).map((e) => e.data).sort((a, b) => a.order - b.order);
 const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a, b) => a.order - b.order);
-
-const perintah: [Perintah, ...Perintah[]] = [
-  { nama: 'layanan', baris: layanan.map((l) => ({ teks: l.title, href: '#layanan', tanda: l.glyph })) },
-  { nama: 'portofolio', baris: portofolio.map((p) => ({ teks: p.data.name, href: `/portfolios/${p.id}` })) },
-  { nama: 'artikel', baris: artikel.slice(0, 5).map((a) => ({ teks: a.data.title, href: `/articles/${a.id}` })) },
-  {
-    nama: 'kontak',
-    baris: [
-      { teks: situs.email, href: `mailto:${situs.email}` },
-      ...situs.address.map((teks) => ({ teks })),
-      ...situs.social.map((akun) => ({ teks: akun.name, href: akun.url })),
-    ],
-  },
-];
 ---
 
-<Dasar judul="Dapur Kode | Agensi pengembangan perangkat lunak dari Bali" halaman="beranda">
-  <div class="hero" data-bagian-halaman="beranda">
-    <Ornamen gaya="isi" />
-    <div class="wadah kisi">
-      <div>
-        <h1>Saatnya wujudkan ide Anda menjadi nyata</h1>
-        <p class="pengantar">
-          Ingin memasarkan bisnis melalui website atau membuat sistem bisnis Anda menjadi terdigitalisasi, efektif, dan
-          efisien? Jadikan kami partner Anda dalam mewujudkannya.
-        </p>
-        <div class="aksi">
-          <Tombol href="/kontak-kami">Hubungi kami</Tombol>
-          <Tombol href="/portfolios" varian="garis">Lihat portofolio</Tombol>
-        </div>
+<Dasar judul="Dapur Kode | Agensi pengembangan perangkat lunak dari Bali">
+  <div class="wadah hero">
+    <div>
+      <h1>Saatnya wujudkan ide Anda menjadi nyata</h1>
+      <p class="pengantar">
+        Ingin memasarkan bisnis melalui website atau membuat sistem bisnis Anda menjadi terdigitalisasi, efektif, dan
+        efisien? Jadikan kami partner Anda dalam mewujudkannya.
+      </p>
+      <div class="aksi">
+        <Tombol href="/kontak-kami">Hubungi kami</Tombol>
+        <Tombol href="/portfolios" varian="garis">Lihat portofolio</Tombol>
       </div>
-      <Terminal perintah={perintah} lokasi={situs.address.at(-1) ?? ''} />
     </div>
+    <div class="motif"><Ornamen /></div>
   </div>
 
-  <section class="bagian" id="layanan" data-bagian-halaman="layanan">
-    <div class="wadah">
+  <section class="bagian permukaan" id="layanan">
+    <div class="wadah dua-kolom">
       <div class="visi">
         <h2>Visi kami mendigitalisasikan usaha mikro, kecil, dan menengah</h2>
         <p>{situs.description}</p>
       </div>
       <ul class="daftar-layanan">
-        {layanan.map((l) => (
-          <li>
-            <span class="tanda" aria-hidden="true">{l.glyph}</span>
-            <h3>{l.title}</h3>
-            <p>{l.description}</p>
-          </li>
-        ))}
+        {layanan.map((l) => <li><h3>{l.title}</h3><p>{l.description}</p></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="bagian portofolio" id="portofolio" data-bagian-halaman="portofolio">
-    <div class="wadah">
+  <section class="bagian" id="portofolio">
+    <div class="wadah bertumpuk">
       <h2>Project yang telah kami kerjakan</h2>
-      <KisiPortofolio portofolio={portofolio.slice(0, 5)} />
+      <KisiPortofolio portofolio={portofolio.slice(0, 5)} sorot />
     </div>
   </section>
 
-  <section class="bagian gelap" id="testimoni" data-bagian-halaman="testimoni">
-    <div class="wadah">
+  <section class="bagian lanjutan" id="testimoni">
+    <div class="wadah bertumpuk">
       <h2>Apa yang mereka katakan tentang kami</h2>
       <ul class="daftar-testimoni">
         {testimoni.map((t) => (
@@ -88,54 +64,41 @@ const perintah: [Perintah, ...Perintah[]] = [
     </div>
   </section>
 
-  <section class="bagian" id="artikel" data-bagian-halaman="artikel">
-    <div class="wadah">
+  <section class="bagian lanjutan" id="artikel">
+    <div class="wadah dua-kolom">
       <h2>Artikel</h2>
       <DaftarArtikel artikel={artikel.slice(0, 4)} />
     </div>
   </section>
 
-  <Ajakan id="kontak" data-bagian-halaman="kontak" />
+  <Ajakan id="kontak" />
 </Dasar>
 
 <style>
-  .hero { position: relative; overflow: hidden; background: var(--oranye); border-bottom: 1px solid var(--hitam); }
-  .hero :global(.ornamen) { width: min(900px, 92vw); right: -250px; top: 50%; translate: 0 -50%; }
-  .kisi {
-    position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: center;
-    gap: clamp(28px, 5vw, 72px); padding-block: clamp(48px, 8vw, 104px);
-  }
-  .pengantar { max-width: 34em; margin: 26px 0 32px; font-size: clamp(18px, 1.7vw, 21px); }
+  .hero { display: grid; align-items: center; gap: 48px; padding-block: clamp(48px, 8vw, 104px); }
+  .pengantar { max-width: 34em; margin-block: 20px 28px; font-size: var(--teks-besar); }
   .aksi { display: flex; flex-wrap: wrap; gap: 12px; }
+  .motif { display: none; }
 
-  .visi { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
-  .visi p { font-size: 20px; }
-  .daftar-layanan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 64px); border: 1px solid var(--hitam); }
-  .daftar-layanan li { padding: 28px 28px 32px; border-left: 1px solid var(--hitam); }
-  .daftar-layanan li:first-child { border-left: 0; }
-  .daftar-layanan p { margin-top: 10px; color: var(--redup); }
-  .tanda { display: block; margin-bottom: 36px; font: 700 92px/1 var(--mono); color: var(--oranye); }
-  li:nth-child(even) .tanda { color: var(--merah); }
+  .bertumpuk, .dua-kolom { display: grid; gap: var(--jarak-isi); }
+  .visi { display: grid; gap: 16px; align-content: start; }
+  .daftar-layanan li { padding-block: 24px; border-top: 1px solid var(--garis); }
+  .daftar-layanan li:last-child { padding-bottom: 0; }
+  .daftar-layanan p { margin-top: 6px; }
 
-  .portofolio { background: var(--permukaan); border-block: 1px solid var(--garis); }
+  .daftar-testimoni { display: grid; gap: 32px; }
+  .daftar-testimoni li { display: grid; gap: 12px; align-content: start; }
+  blockquote { font-size: var(--teks-besar); }
+  strong, .daftar-testimoni span { display: block; font-size: var(--teks-kecil); }
+  .daftar-testimoni span { color: var(--redup); }
 
-  .gelap { background: var(--hitam); color: var(--putih); --fokus: var(--oranye); }
-  .daftar-testimoni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--garis-gelap); }
-  .daftar-testimoni li { display: flex; flex-direction: column; gap: 32px; padding: 28px 28px 0; border-left: 1px solid var(--garis-gelap); }
-  .daftar-testimoni li:first-child { padding-left: 0; border-left: 0; }
-  blockquote { flex: 1; font-size: clamp(21px, 2vw, 26px); line-height: 1.35; }
-  strong { display: block; color: var(--oranye); }
-  .daftar-testimoni span { color: var(--redup-gelap); font-size: 17px; }
-
-  @media (max-width: 900px) {
-    .kisi, .visi, .daftar-layanan, .daftar-testimoni { grid-template-columns: minmax(0, 1fr); }
-    .hero :global(.ornamen) { top: auto; bottom: -300px; right: -200px; translate: none; }
-    .daftar-layanan li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 12px; border-left: 0; }
-    .daftar-layanan li + li { border-top: 1px solid var(--hitam); }
-    .daftar-layanan p { margin: 0; }
-    .tanda { grid-row: span 2; margin: 0; font-size: 60px; }
-    .daftar-testimoni li { gap: 16px; padding: 24px 0; border-left: 0; }
-    .daftar-testimoni li + li { border-top: 1px solid var(--garis-gelap); }
+  @media (min-width: 720px) {
+    .hero { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+    .motif { display: block; }
+    .daftar-testimoni { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 600px) { .aksi :global(.tombol) { flex: 1 0 auto; padding-inline: 12px; } }
+  @media (min-width: 1000px) {
+    .dua-kolom { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(48px, 7vw, 96px); }
+    .daftar-layanan li:first-child { padding-top: 0; border-top: 0; }
+  }
 </style>
