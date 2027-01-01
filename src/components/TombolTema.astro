@@ -1,0 +1,49 @@
+<button type="button" class="tema" aria-label="Tema gelap" title="Tema gelap" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+  </svg>
+</button>
+
+<script>
+  const akar = document.documentElement;
+  const perangkat = matchMedia('(prefers-color-scheme: dark)');
+  const tombol = document.querySelector<HTMLButtonElement>('.tema');
+  const gelap = () => (akar.dataset['tema'] ? akar.dataset['tema'] === 'gelap' : perangkat.matches);
+
+  function selaraskan(): void {
+    tombol?.setAttribute('aria-pressed', String(gelap()));
+    const latar = getComputedStyle(akar).getPropertyValue('--latar').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', latar);
+  }
+
+  /** Pilihan yang sama dengan perangkat tidak disimpan, supaya situs kembali mengikuti perangkat. */
+  function ganti(): void {
+    const tujuan = gelap() ? 'terang' : 'gelap';
+    const ikutPerangkat = (tujuan === 'gelap') === perangkat.matches;
+    if (ikutPerangkat) delete akar.dataset['tema'];
+    else akar.dataset['tema'] = tujuan;
+    try {
+      if (ikutPerangkat) localStorage.removeItem('tema');
+      else localStorage.setItem('tema', tujuan);
+    } catch {
+      // Penyimpanan diblokir: pilihan tetap berlaku sampai halaman ditutup.
+    }
+    selaraskan();
+  }
+
+  if (tombol) tombol.hidden = false;
+  tombol?.addEventListener('click', ganti);
+  perangkat.addEventListener('change', selaraskan);
+  selaraskan();
+</script>
+
+<style>
+  .tema {
+    display: grid; place-items: center; flex: none; width: var(--sasaran); height: var(--sasaran); padding: 0;
+    background: none; border: 0; border-radius: var(--sudut); color: var(--tinta); cursor: pointer; transition: background-color 0.15s;
+  }
+  .tema[hidden] { display: grid; visibility: hidden; }
+  .tema:hover { background: var(--permukaan); }
+  .tema:active { background: var(--garis); }
+</style>

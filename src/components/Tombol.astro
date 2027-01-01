@@ -12,10 +12,10 @@ const { href, varian = 'utama' } = Astro.props;
 <style>
   .tombol {
     display: inline-flex; align-items: center; justify-content: center; min-height: var(--sasaran); padding: 8px 22px;
-    font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; color: var(--hitam);
-    border: 1px solid var(--hitam); border-radius: var(--sudut); transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; color: var(--tinta);
+    border: 1px solid var(--tinta); border-radius: var(--sudut); transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
-  .utama { background: var(--oranye); border-color: var(--oranye); }
-  .tombol:hover { background: var(--hitam); border-color: var(--hitam); color: var(--putih); }
-  .tombol:active { background: var(--redup); border-color: var(--redup); color: var(--putih); }
+  .utama { background: var(--oranye); border-color: var(--oranye); color: var(--tinta-oranye); }
+  .tombol:hover { background: var(--tinta); border-color: var(--tinta); color: var(--latar); }
+  .tombol:active { background: var(--redup); border-color: var(--redup); color: var(--latar); }
 </style>

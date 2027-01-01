@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Tombol from './Tombol.astro';
+import TombolTema from './TombolTema.astro';
 import { navigasi } from '../navigasi.ts';
 
 const jalur = Astro.url.pathname;
@@ -13,6 +14,7 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
     <nav class="lebar" aria-label="Utama">
       <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
     </nav>
+    <TombolTema />
     <div class="lebar"><Tombol href="/kontak-kami" varian="garis">Hubungi kami</Tombol></div>
     <details>
       <summary>Menu</summary>
@@ -36,8 +38,8 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
 </script>
 
 <style>
-  header { position: sticky; top: 0; z-index: 5; background: var(--putih); border-bottom: 1px solid var(--garis); }
-  .baris { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--latar); border-bottom: 1px solid var(--garis); }
+  .baris { display: flex; align-items: center; gap: 12px; min-height: 64px; }
   .beranda { margin-right: auto; }
   .lebar { display: none; }
   .lebar ul { display: flex; gap: 4px; }
@@ -50,7 +52,7 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
   summary:focus-visible { outline-offset: -3px; }
   summary::-webkit-details-marker { display: none; }
   details[open] summary { text-decoration: underline 2px var(--merah); text-underline-offset: 0.3em; }
-  details nav { position: absolute; inset: 100% 0 auto; padding-block: 8px; background: var(--putih); border-block: 1px solid var(--garis); }
+  details nav { position: absolute; inset: 100% 0 auto; padding-block: 8px; background: var(--latar); border-block: 1px solid var(--garis); }
   details a { display: flex; align-items: center; min-height: 52px; padding-inline: var(--jarak-tepi); text-decoration: none; }
   details a[aria-current] { font-weight: 700; }
   @media (min-width: 720px) {

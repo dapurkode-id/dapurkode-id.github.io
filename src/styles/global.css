@@ -1,6 +1,5 @@
 /* Nilai di :root harus sama dengan bagian atas DESIGN.md. Warna berasal dari src/design/tokens.ts. */
 :root {
-  color-scheme: light;
   --judul: 'Jost Variable', Futura, 'Century Gothic', sans-serif;
   --baca: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --kode: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
@@ -25,7 +24,7 @@
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--putih); color: var(--hitam); font-family: var(--baca); font-size: var(--teks); line-height: 1.6; overflow-x: clip; }
+body { margin: 0; background: var(--latar); color: var(--tinta); font-family: var(--baca); font-size: var(--teks); line-height: 1.6; overflow-x: clip; }
 h1, h2, h3, p, ul, dl, dd, blockquote { margin: 0; padding: 0; }
 ul { list-style: none; }
 h1, h2, h3 { font-family: var(--judul); font-weight: 600; text-wrap: balance; overflow-wrap: break-word; }
@@ -39,14 +38,14 @@ summary { cursor: pointer; }
 address { font-style: normal; }
 address span { display: block; }
 img { display: block; max-width: 100%; height: auto; }
-:focus-visible { outline: 3px solid var(--hitam); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
 .wadah { max-width: calc(var(--lebar-halaman) + 2 * var(--jarak-tepi)); margin-inline: auto; padding-inline: var(--jarak-tepi); }
 .bagian { padding-block: var(--jarak-bagian); }
 .bagian.lanjutan { padding-top: 0; }
 .permukaan { background: var(--permukaan); }
 .lewati { position: absolute; left: -999px; }
-.lewati:focus { left: 16px; top: 16px; z-index: 9; padding: 10px 16px; background: var(--putih); }
+.lewati:focus { left: 16px; top: 16px; z-index: 9; padding: 10px 16px; background: var(--latar); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

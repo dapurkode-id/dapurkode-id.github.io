@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { parse } from 'yaml';
 import { buatToken } from '../src/design/tokens.ts';
 
-interface Desain { warna: Record<string, string>; huruf: Record<string, string>; ukuran: Record<string, string>; jarak: Record<string, string> }
+interface Desain { warna: Record<'terang' | 'gelap', Record<string, string>>; huruf: Record<string, string>; ukuran: Record<string, string>; jarak: Record<string, string> }
 
 const kepala = (berkas: string): unknown => parse(readFileSync(berkas, 'utf8').split(/^---$/m)[1] ?? '');
 const desain = kepala('DESIGN.md') as Desain;
@@ -13,7 +13,7 @@ const variabel = Object.fromEntries([...css.matchAll(/^\s+--([\w-]+):\s*(.+);$/g
 const komponen = readdirSync('src', { recursive: true }).map(String).filter((f) => f.endsWith('.astro'));
 
 test('warna DESIGN.md sama dengan token dari GSM', () => {
-  assert.deepEqual(desain.warna, { ...buatToken(kepala('gsm/warna.md') as Parameters<typeof buatToken>[0]) });
+  assert.deepEqual(desain.warna, buatToken(kepala('gsm/warna.md') as Parameters<typeof buatToken>[0]));
 });
 
 test('huruf, ukuran, dan jarak DESIGN.md sama dengan global.css', () => {
