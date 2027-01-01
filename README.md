@@ -44,7 +44,7 @@ Isi di atas juga bisa diubah lewat Pages CMS. Kolomnya diatur di `.pages.yml`, s
 
 ## Dua bahasa
 
-Bahasa Indonesia ada di alamat lama, bahasa Inggris di bawah `/en/`. Satu berkas di `src/pages/[...bahasa]/` menghasilkan keduanya, dan `src/bahasa.ts` mengatur alamatnya.
+Bahasa Inggris adalah bahasa utama dan memakai alamat tanpa awalan. Bahasa Indonesia ada di bawah `/id/`. Alamat Indonesia lama dan alamat `/en/` dialihkan di `astro.config.ts`. Satu berkas di `src/pages/[...bahasa]/` menghasilkan keduanya, dan `src/bahasa.ts` mengatur alamatnya.
 
 - Layanan, testimoni, dan portofolio menyimpan versi Inggris di kolom `en` pada berkas yang sama. Artikel punya berkas sendiri agar alamatnya ikut berbahasa Inggris.
 - Isi yang belum diterjemahkan tidak tampil di halaman Inggris, jadi tidak ada halaman setengah terjemahan.
