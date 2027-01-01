@@ -17,24 +17,20 @@ const { email } = await ambilSitus(bahasa);
 <section class="bagian permukaan ajakan" {...atribut}>
   <div class="wadah">
     <h2>{teks.ajakan}</h2>
-    <div class="aksi">
-      <Tombol href={`mailto:${email}`}>{teks.kontak.kirimEmail}</Tombol>
-      <p>{email}</p>
-    </div>
+    <Tombol href={`mailto:${email}`}>{teks.kontak.kirimEmail}</Tombol>
     <div class="motif"><Ornamen /></div>
   </div>
 </section>
 
 <style>
   .ajakan { overflow: hidden; }
-  .wadah { position: relative; display: grid; gap: 24px; }
+  .wadah { position: relative; display: grid; gap: 24px; justify-items: start; }
   .motif { display: none; }
   h2 { max-width: 20em; }
-  .aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  p { overflow-wrap: anywhere; }
-  /* Ornamen terpotong di tepi bawah dan punya kolom sendiri, jadi tidak pernah di belakang teks. */
+  /* Ornamen terpotong di tepi bawah dan punya kolom sendiri, jadi tidak pernah di belakang teks.
+     Diredupkan agar tidak bersaing dengan pita ornamen di footer. */
   @media (min-width: 720px) {
     .wadah { padding-right: calc(var(--jarak-tepi) + 38%); }
-    .motif { display: block; position: absolute; top: -12px; right: var(--jarak-tepi); width: min(32%, 380px); }
+    .motif { display: block; position: absolute; top: -12px; right: var(--jarak-tepi); width: min(32%, 380px); opacity: 0.5; }
   }
 </style>

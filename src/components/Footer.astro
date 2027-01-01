@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { bahasa, situs } = Astro.props;
-const { nav } = ambilTeks(bahasa);
+const { nav, kontak } = ambilTeks(bahasa);
 ---
 
 <footer>
@@ -23,7 +23,7 @@ const { nav } = ambilTeks(bahasa);
       <ul>{navigasi(bahasa).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
     <ul aria-label={nav.daftarKontak}>
-      <li><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
+      <li><a href={`mailto:${situs.email}`}>{kontak.email}</a></li>
       {situs.social.map((akun) => <li><a href={akun.url}>{akun.name}</a></li>)}
     </ul>
   </div>
