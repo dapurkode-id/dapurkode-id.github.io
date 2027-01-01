@@ -1,6 +1,6 @@
 ---
 nama: Dapur Kode
-versi: 2
+versi: 3
 dial: { energi: 1, ritme: 2, gerak: 1 }
 warna:
   terang:
@@ -35,8 +35,8 @@ ukuran:
   teks-kecil: 16px
   teks-kode: 15px
 jarak:
-  jarak-bagian: clamp(56px, 8vw, 104px)
-  jarak-isi: clamp(28px, 4vw, 48px)
+  jarak-bagian: clamp(48px, 6.5vw, 84px)
+  jarak-isi: clamp(24px, 3.2vw, 40px)
   jarak-tepi: clamp(20px, 4vw, 40px)
   lebar-halaman: 1160px
   lebar-baca: 39rem
@@ -52,7 +52,7 @@ Acuan untuk siapa pun, manusia atau AI, yang mengubah tampilan situs. Nilai di b
 
 Situs agensi perangkat lunak dari Bali untuk pemilik usaha kecil dan menengah. Mereka datang untuk menilai hasil kerja dan mencari cara menghubungi, sering kali dari ponsel.
 
-Tampilannya tenang: latar polos, banyak ruang kosong, dan satu aksen oranye. Isi yang menonjol, bukan hiasannya.
+Tampilannya tenang: latar polos, ruang yang cukup, gambar hasil kerja, dan satu aksen oranye. Isi yang menonjol, bukan hiasannya.
 
 ## Urutan prioritas
 
@@ -68,7 +68,7 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 | --- | --- | --- |
 | Futura untuk tulisan | Jost hanya untuk judul, Atkinson Hyperlegible Next untuk teks | Huruf geometris rapat dan serupa bentuknya. Atkinson dirancang agar huruf mudah dibedakan |
 | Oranye dan merah sama kuat | Oranye menjadi aksen, merah hanya penanda keadaan | Dua warna hangat yang luas melelahkan saat membaca |
-| Elemen estetis isi dan garis | Hanya bentuk isi, sekali di beranda | Pola di belakang atau di dekat teks mengganggu bacaan |
+| Elemen estetis isi dan garis | Hanya bentuk isi, di pembuka beranda dan bagian bawah halaman | Pola di belakang atau di dekat teks mengganggu bacaan |
 
 ## Warna
 
@@ -96,7 +96,7 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 
 - Semua rata kiri. Setiap layar punya satu hal yang paling menonjol.
 - Kelompokkan dengan jarak lebih dulu, lalu garis 1px. Jangan memasukkan kotak ke dalam kotak.
-- Susunan mengikuti isi: layanan berupa daftar, portofolio berupa gambar, testimoni berupa kutipan, artikel berupa daftar judul.
+- Susunan mengikuti isi: layanan berupa daftar, portofolio dan artikel berupa gambar dengan judul, testimoni berupa kutipan.
 - Di bawah 720px: satu kolom dan menu dilipat. Antara 720px dan 1000px: dua kolom jika isinya muat. Di atas 1000px: susunan penuh.
 - Sasaran sentuh minimal 44px, kecuali daftar isi artikel di desktop (36px). Tombol setinggi `sasaran`.
 - Tidak ada yang melayang di atas isi selain header.
@@ -110,9 +110,16 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 | `TombolTema` | Ikon lingkaran setengah terisi, lambang umum untuk kontras terang dan gelap |
 | `KepalaHalaman` | Judul dan satu paragraf tanpa latar khusus |
 | `KisiPortofolio` | Gambar dan keterangan tanpa kotak. `sorot` membuat proyek terbaru lebih besar |
-| `DaftarArtikel` | Judul dan topik, dipisah garis |
-| `Ornamen` | Hanya di pembuka beranda, oranye, tidak di belakang teks |
-| `Ajakan` | Penutup halaman di latar `permukaan` |
+| `DaftarArtikel` | Gambar sampul, judul, dan topik. Dua sampai empat kolom di layar lebar |
+| `Ornamen` | Di pembuka beranda dan di `Ajakan`, oranye, tidak pernah di belakang teks. Disembunyikan di bawah 720px |
+| `PitaOrnamen` | Deretan separuh ornamen di tepi bawah footer, seperti tepi kain. Tampil di semua lebar |
+| `Ajakan` | Penutup halaman di latar `permukaan`, dengan ornamen terpotong di kanan |
+
+## Gambar
+
+- Jangan biarkan satu kolom kosong di samping isi yang panjang. Isi dengan gambar yang menjelaskan isi itu, atau pakai lebar penuh.
+- Pakai gambar asli: tangkapan layar proyek, sampul artikel, atau foto merek. Jangan memakai foto stok orang yang seolah-olah tim atau klien.
+- Gambar yang menjadi bukti diberi keterangan singkat. Gambar yang hanya mendampingi judul tautan memakai `alt=""`.
 
 ## Bahasa
 

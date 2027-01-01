@@ -55,7 +55,7 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
     </div>
   </article>
   <section class="bagian lanjutan">
-    <div class="wadah lainnya"><h2>{teks.lainnya}</h2><DaftarArtikel artikel={lainnya} /></div>
+    <div class="wadah lainnya"><h2>{teks.lainnya}</h2><DaftarArtikel artikel={lainnya} kolom={3} /></div>
   </section>
   <Ajakan bahasa={bahasa} />
 </Dasar>
@@ -86,13 +86,12 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
   .prosa :global(:not(pre) > code) { padding: 0.1em 0.3em; background: var(--permukaan); border-radius: 3px; font-family: var(--kode); font-size: 0.9em; overflow-wrap: anywhere; }
   .video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
 
-  .lainnya { display: grid; gap: 24px; max-width: calc(var(--lebar-baca) + 2 * var(--jarak-tepi)); }
+  .lainnya { display: grid; gap: var(--jarak-isi); }
 
   @media (min-width: 1000px) {
     .kisi { grid-template-columns: 240px minmax(0, var(--lebar-baca)) 1fr; column-gap: 72px; justify-content: start; }
     header, .sampul, .prosa { grid-column: 2; }
     .daftar-isi { grid-column: 1; grid-row: 1 / span 3; align-self: start; position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto; border: 0; }
     .daftar-isi a { min-height: 36px; }
-    .lainnya { grid-template-columns: 240px minmax(0, var(--lebar-baca)); gap: 72px; max-width: calc(var(--lebar-halaman) + 2 * var(--jarak-tepi)); }
   }
 </style>

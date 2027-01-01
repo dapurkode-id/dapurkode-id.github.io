@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import kasir from '../../assets/media/portofolio/bizmart-penjualan.jpg';
 import Ajakan from '../../components/Ajakan.astro';
 import DaftarArtikel from '../../components/DaftarArtikel.astro';
 import KisiPortofolio from '../../components/KisiPortofolio.astro';
@@ -33,11 +35,15 @@ const testimoni = await ambilTestimoni(bahasa);
   </div>
 
   <section class="bagian permukaan" id="layanan">
-    <div class="wadah dua-kolom">
+    <div class="wadah pembuka-layanan">
       <div class="visi">
         <h2>{teks.beranda.visi}</h2>
         <p>{situs.description}</p>
       </div>
+      <figure>
+        <Image src={kasir} alt={teks.beranda.altKasir} widths={[480, 800, 1200]} sizes="(max-width: 999px) 92vw, 640px" />
+        <figcaption>{teks.beranda.ketKasir}</figcaption>
+      </figure>
       <ul class="daftar-layanan">
         {layanan.map((l) => <li><h3>{l.title}</h3><p>{l.description}</p></li>)}
       </ul>
@@ -69,9 +75,9 @@ const testimoni = await ambilTestimoni(bahasa);
   </section>
 
   <section class="bagian lanjutan" id="artikel">
-    <div class="wadah dua-kolom">
+    <div class="wadah bertumpuk">
       <h2>{teks.nav.artikel}</h2>
-      <DaftarArtikel artikel={artikel.slice(0, 4)} />
+      <DaftarArtikel artikel={artikel.slice(0, 4)} kolom={4} />
     </div>
   </section>
 
@@ -79,15 +85,18 @@ const testimoni = await ambilTestimoni(bahasa);
 </Dasar>
 
 <style>
-  .hero { display: grid; align-items: center; gap: 48px; padding-block: clamp(48px, 8vw, 104px); }
+  .hero { display: grid; align-items: center; gap: 48px; padding-block: clamp(40px, 6vw, 80px); }
   .pengantar { max-width: 34em; margin-block: 20px 28px; font-size: var(--teks-besar); }
   .aksi { display: flex; flex-wrap: wrap; gap: 12px; }
   .motif { display: none; }
 
-  .bertumpuk, .dua-kolom { display: grid; gap: var(--jarak-isi); }
+  .bertumpuk, .pembuka-layanan { display: grid; gap: var(--jarak-isi); }
   .visi { display: grid; gap: 16px; align-content: start; }
-  .daftar-layanan li { padding-block: 24px; border-top: 1px solid var(--garis); }
-  .daftar-layanan li:last-child { padding-bottom: 0; }
+  figure { display: grid; gap: 10px; margin: 0; }
+  figure :global(img) { width: 100%; border: 1px solid var(--garis); border-radius: var(--sudut); }
+  figcaption { color: var(--redup); font-size: var(--teks-kecil); }
+  .daftar-layanan { display: grid; gap: 24px; }
+  .daftar-layanan li { padding-top: 20px; border-top: 1px solid var(--garis); }
   .daftar-layanan p { margin-top: 6px; }
 
   .daftar-testimoni { display: grid; gap: 32px; }
@@ -100,10 +109,10 @@ const testimoni = await ambilTestimoni(bahasa);
   @media (min-width: 720px) {
     .hero { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
     .motif { display: block; }
-    .daftar-testimoni { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .daftar-layanan, .daftar-testimoni { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 1000px) {
-    .dua-kolom { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(48px, 7vw, 96px); }
-    .daftar-layanan li:first-child { padding-top: 0; border-top: 0; }
+    .pembuka-layanan { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 64px; align-items: center; }
+    .daftar-layanan { grid-column: 1 / -1; }
   }
 </style>

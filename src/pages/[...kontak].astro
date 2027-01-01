@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import meja from '../assets/brand/meja-kerja.jpg';
 import KepalaHalaman from '../components/KepalaHalaman.astro';
 import Tombol from '../components/Tombol.astro';
 import { ambilTeks, daftarBahasa, jalurKontak } from '../bahasa.ts';
@@ -17,7 +19,8 @@ const situs = await ambilSitus(bahasa);
 <Dasar bahasa={bahasa} alamat={jalurKontak} judul={teks.judulHalaman} deskripsi={teks.deskripsi(situs.address.join(', '), situs.email)}>
   <KepalaHalaman judul={teks.judul} />
   <div class="bagian lanjutan">
-    <dl class="wadah">
+    <div class="wadah kisi">
+    <dl>
       <div>
         <dt>{teks.email}</dt>
         <dd><p>{situs.email}</p><Tombol href={`mailto:${situs.email}`}>{teks.kirimEmail}</Tombol></dd>
@@ -37,10 +40,14 @@ const situs = await ambilSitus(bahasa);
         <dd class="sosial">{situs.social.map((akun) => <a href={akun.url}>{akun.name}</a>)}</dd>
       </div>
     </dl>
+    <Image src={meja} alt={teks.altMeja} widths={[480, 800, 1200]} sizes="(max-width: 999px) 92vw, 560px" />
+    </div>
   </div>
 </Dasar>
 
 <style>
+  .kisi { display: grid; gap: 32px 64px; }
+  .kisi :global(img) { width: 100%; border: 1px solid var(--garis); border-radius: var(--sudut); }
   dl > div { display: grid; gap: 8px 32px; padding-block: 28px; border-top: 1px solid var(--garis); }
   dt { font-family: var(--judul); font-size: var(--judul-3); font-weight: 600; line-height: 1.4; }
   dd { display: grid; gap: 12px; justify-items: start; }
@@ -48,4 +55,5 @@ const situs = await ambilSitus(bahasa);
   .sosial { display: flex; flex-wrap: wrap; gap: 0 24px; }
   .sosial a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (min-width: 720px) { dl > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .sosial { margin-top: -8px; } }
+  @media (min-width: 1000px) { .kisi { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 </style>
