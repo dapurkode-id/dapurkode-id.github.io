@@ -9,7 +9,7 @@ Butuh Node 22.23.4 atau lebih baru.
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm test         # kontras dan token warna
+npm test         # kontras, token warna, dan kecocokan CMS
 npm run check    # tipe dan skema konten
 npm run build    # hasil statis di dist/
 npm run test:dist # tautan, canonical, dan alamat lama di dist/
@@ -33,6 +33,8 @@ Folder `gsm/` adalah salinan terstruktur dari Graphic Standard Manual (`GSMDAPUR
 | `src/content/articles/` | Artikel. `publishedAt` boleh kosong jika tanggalnya tidak diketahui |
 | `src/content/portfolios/` | Portofolio. `projectDate` ditulis `TTTT-BB` |
 | `src/assets/media/` | Gambar artikel, portofolio, dan penulis |
+
+Isi di atas juga bisa diubah lewat Pages CMS. Kolomnya diatur di `.pages.yml`, skema yang mengikat ada di `src/content.config.ts`, dan keduanya dijaga tetap cocok oleh `tests/cms.test.ts`. Cara pakainya ada di [docs/panduan-editor.md](docs/panduan-editor.md).
 
 ## Penayangan
 

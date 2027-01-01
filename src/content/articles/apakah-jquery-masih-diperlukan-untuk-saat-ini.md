@@ -1,11 +1,11 @@
 ---
 title: Apakah jQuery masih diperlukan untuk saat ini?
-image: ../../assets/media/artikel/jquery.jpg
+image: "@media/artikel/jquery.jpg"
 description: jQuery merupakan library javascript dan siapa yang tidak kenal dengan library ini? Hampir kebanyakan developer web, pastinya akan lebih memilih library ini untuk membantu pengolahan data html melalui DOM (Document Object Model). Tetapi sebelumnya, penulis sangat menghargai tim developer jQuery karena dalam satu dekade telah membantu banyak developer web (termasuk penulis) untuk berkarya. Berikut adalah alasan untuk menjawab apakah jQuery masih diperlukan.
 author:
   name: Pande Nengah Purnawan
   url: https://pandenengah.github.io
-  image: ../../assets/media/penulis/pande-nengah-purnawan.jpeg
+  image: "@media/penulis/pande-nengah-purnawan.jpeg"
 tags:
   - Website Development
 ---
@@ -70,7 +70,7 @@ Untuk menguji performa secara sederhana mari perhatikan kode dibawah ini.
 
 Ketika kode tersebut penulis jalankan melalui browser, kemudian hasil pada jendela console memperlihatkan string log dari baris kode javascript murni terlihat tertampil lebih dahulu. Jadi sudah dipastikan penggunaan jQuery memperlambat performa website walaupun tidak signifikan.
 
-![Benchmark waktu loading jquery dan vanilla js](../../assets/media/artikel/benchmark-jquery.jpg)
+![Benchmark waktu loading jquery dan vanilla js](@media/artikel/benchmark-jquery.jpg)
 
 Percobaan di atas merupakan percobaan yang sederhana. Kita kalian masih ragu-ragu, kalian boleh membaca [postingan](https://medium.com/@trombino.marco/you-might-not-need-jquery-a-2018-performance-case-study-aa6531d0b0c3) ini. Disana dilakukan pengujian yang lebih kredibel mengenai performa penggunaan jQuery.
 

@@ -1,11 +1,11 @@
 ---
 title: Mitos SEO yang merugikan website Anda
-image: ../../assets/media/artikel/mitos-seo.jpg
+image: "@media/artikel/mitos-seo.jpg"
 description: Seiring berjalannya waktu, praktik SEO yang awalnya sederhana menjadi semakin rumit dan kompleks hingga menimbulkan banyak mitos yang berkembang.
 author:
   name: Pande Nengah Purnawan
   url: https://pandenengah.github.io
-  image: ../../assets/media/penulis/pande-nengah-purnawan.jpeg
+  image: "@media/penulis/pande-nengah-purnawan.jpeg"
 tags:
   - Website Development
   - Digital Marketing

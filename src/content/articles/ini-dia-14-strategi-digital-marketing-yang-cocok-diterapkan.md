@@ -1,11 +1,11 @@
 ---
 title: 14 Strategi Digital Marketing yang Cocok Diterapkan
-image: ../../assets/media/artikel/strategi-digital-marketing.jpg
+image: "@media/artikel/strategi-digital-marketing.jpg"
 description: Teknik yang paling populer saat ini untuk memasarkan suatu produk adalah menggunakan teknik digital, atau biasa orang-orang menyebutnya Digital Marketing. Digital marketing menjadi begitu populer karena dilandasi hal-hal berikut.
 author:
   name: Pande Nengah Purnawan
   url: https://pandenengah.github.io
-  image: ../../assets/media/penulis/pande-nengah-purnawan.jpeg
+  image: "@media/penulis/pande-nengah-purnawan.jpeg"
 tags:
   - Bisnis
   - Digital Marketing

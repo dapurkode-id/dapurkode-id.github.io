@@ -38,6 +38,9 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
       </aside>
       <article class="prosa">
         <Image src={data.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 760px" loading="eager" />
+        {data.youtube && (
+          <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${data.youtube}`} title={`Video untuk artikel ${data.title}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+        )}
         <Content />
       </article>
     </div>
@@ -65,6 +68,6 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
   .prosa :global(li::marker) { color: var(--merah); }
   .prosa :global(pre) { padding: 18px 20px; overflow-x: auto; font: 15px/1.6 var(--mono); }
   .prosa :global(:not(pre) > code) { padding: 0.1em 0.35em; background: var(--permukaan); font: 0.85em var(--mono); overflow-wrap: anywhere; }
-  .prosa :global(.video) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+  .video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
   @media (max-width: 900px) { .kisi { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; } }
 </style>
