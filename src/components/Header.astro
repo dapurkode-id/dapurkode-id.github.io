@@ -58,5 +58,10 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
     .lebar { display: none; }
     details { display: block; }
   }
+  .baris :global(.tombol) { flex: none; }
   @media (max-width: 420px) { .baris :global(.tombol) { padding-inline: 14px; } }
+  @media (max-width: 375px) {
+    .baris { gap: 6px; }
+    .baris :global(.tombol), summary { padding-inline: 8px; font-size: 16px; }
+  }
 </style>
