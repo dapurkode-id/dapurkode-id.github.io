@@ -1,0 +1,61 @@
+import type { Teks } from './id.ts';
+
+/** Teks antarmuka berbahasa Inggris. Kunci yang kurang membuat `npm run check` gagal. */
+export const en: Teks = {
+  locale: 'en-GB',
+  og: 'en_GB',
+  nama: 'English',
+  kode: 'EN',
+  keBahasaIni: 'EN, read in English',
+  lewati: 'Skip to content',
+  nav: {
+    layanan: 'Services',
+    portofolio: 'Portfolio',
+    artikel: 'Articles',
+    kontak: 'Contact us',
+    menu: 'Menu',
+    temaGelap: 'Dark theme',
+    beranda: 'Dapur Kode, home',
+    utama: 'Main',
+    kaki: 'Footer',
+    daftarKontak: 'Contact',
+  },
+  beranda: {
+    judulHalaman: 'Dapur Kode | Software development agency from Bali',
+    judul: 'It’s time to make your idea real',
+    pengantar:
+      'Want to market your business with a website, or move your business systems online so they run effectively and efficiently? Let us be your partner in making it happen.',
+    lihatPortofolio: 'See our portfolio',
+    visi: 'Our vision is to digitalise micro, small, and medium businesses',
+    portofolio: 'Projects we have worked on',
+    testimoni: 'What our clients say about us',
+    catatanTestimoni: 'Translated from Indonesian.',
+  },
+  portofolio: {
+    pengantar: 'Some of the projects we have worked on.',
+    deskripsi: 'Websites and applications Dapur Kode has built with its clients.',
+    klien: 'Client',
+    waktu: 'Completed',
+    kategori: 'Category',
+    lainnya: 'Other projects',
+  },
+  artikel: {
+    pengantar: 'On website development, mobile apps, SEO, and digital marketing.',
+    deskripsi: 'Dapur Kode articles on website development, mobile apps, SEO, and digital marketing.',
+    oleh: 'By',
+    daftarIsi: 'Contents',
+    video: 'Video for the article',
+    lainnya: 'Other articles',
+  },
+  kontak: {
+    judulHalaman: 'Contact us | Dapur Kode',
+    judul: 'Want to build a website? Get in touch.',
+    deskripsi: (alamat, email) => `Contact Dapur Kode at ${alamat} or by email at ${email}.`,
+    email: 'Email',
+    kirimEmail: 'Send an email',
+    bukaWhatsapp: 'Open WhatsApp',
+    alamat: 'Address',
+    sosial: 'Social media',
+  },
+  ajakan: 'Want to grow your profits? Partner with us.',
+};

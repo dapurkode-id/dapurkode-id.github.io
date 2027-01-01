@@ -106,13 +106,21 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 | Komponen | Aturan |
 | --- | --- |
 | `Tombol` | `utama` oranye, satu per layar. `garis` untuk pilihan kedua |
-| `Header` | Logo, tiga menu, tombol tema, dan tombol kontak. Di ponsel hanya logo, tombol tema, dan Menu |
+| `Header` | Logo, tiga menu, tautan bahasa, tombol tema, dan tombol kontak. Di ponsel hanya logo, tautan bahasa, tombol tema, dan Menu |
 | `TombolTema` | Ikon lingkaran setengah terisi, lambang umum untuk kontras terang dan gelap |
 | `KepalaHalaman` | Judul dan satu paragraf tanpa latar khusus |
 | `KisiPortofolio` | Gambar dan keterangan tanpa kotak. `sorot` membuat proyek terbaru lebih besar |
 | `DaftarArtikel` | Judul dan topik, dipisah garis |
 | `Ornamen` | Hanya di pembuka beranda, oranye, tidak di belakang teks |
 | `Ajakan` | Penutup halaman di latar `permukaan` |
+
+## Bahasa
+
+- Semua halaman tersedia dalam Bahasa Indonesia dan Inggris karena sebagian klien adalah ekspatriat.
+- Tautan bahasa di header menulis bahasa tujuan (`EN` atau `ID`), terlihat di semua lebar, dan membuka halaman yang sama. Jangan memakai bendera: bendera melambangkan negara, bukan bahasa.
+- Bahasa tidak diganti otomatis menurut perangkat atau lokasi. Pengunjung yang memilih.
+- Teks antarmuka hanya ditulis di `src/teks/`, bukan di komponen. Terjemahan menyampaikan isi yang sama, tanpa klaim tambahan.
+- Testimoni terjemahan diberi keterangan bahwa aslinya berbahasa Indonesia.
 
 ## Gerak
 

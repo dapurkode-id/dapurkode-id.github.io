@@ -22,6 +22,16 @@ Untuk video YouTube, isi kolom **ID video YouTube**. Jangan menempel kode semata
 
 Waktu pengerjaan ditulis tahun dan bulan, misalnya `2021-06`. Setiap gambar galeri butuh keterangan yang menjelaskan isinya. Sebelum mengunggah tangkapan layar, pastikan tidak ada data pribadi klien di dalamnya.
 
+## Versi bahasa Inggris
+
+- **Artikel:** terbitkan dulu artikel Indonesianya. Lalu buka **Artikel (Inggris)**, buat entri baru, pilih **Artikel asli**, dan isi judul, ringkasan, topik, serta isinya. Gambar utama, penulis, tanggal, dan video otomatis mengikuti artikel asli.
+- **Portofolio, layanan, dan testimoni:** isi bagian **Versi Inggris** di entri yang sama. Isi semua kolomnya atau kosongkan semuanya. Jika hanya sebagian, perubahan tidak tayang.
+- **Kontak dan deskripsi:** deskripsi Inggris wajib diisi.
+
+Isi yang belum punya versi Inggris tetap tampil di halaman Indonesia dan tidak muncul di halaman Inggris.
+
+Mengubah isi Indonesia tidak mengubah terjemahannya. Perbarui keduanya.
+
 ## Jika perubahan tidak muncul
 
 Setiap simpanan diperiksa dulu. Jika ada isian yang salah, situs yang sedang tayang tidak berubah. Buka tab **Actions** di GitHub, pilih proses yang bertanda merah, dan baca pesannya: nama berkas dan kolom yang salah tertulis di sana.

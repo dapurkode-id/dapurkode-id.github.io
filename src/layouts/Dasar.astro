@@ -4,11 +4,15 @@ import '@fontsource-variable/jost/wght.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { ambilTeks, daftarBahasa, type Alamat, type Bahasa } from '../bahasa.ts';
 import { ambilSitus } from '../konten.ts';
 import { ambilGsm } from '../design/gsm.ts';
 import { buatToken, periksaKontras, temaKeCss } from '../design/tokens.ts';
 
 interface Props {
+  bahasa: Bahasa;
+  /** Alamat halaman ini di tiap bahasa yang tersedia. */
+  alamat: Alamat;
   judul: string;
   deskripsi?: string;
   jenis?: 'website' | 'article';
@@ -16,8 +20,8 @@ interface Props {
   indeks?: boolean;
 }
 
-const { judul, deskripsi, jenis = 'website', gambar = '/og.jpg', indeks = true } = Astro.props;
-const situs = await ambilSitus();
+const { bahasa, alamat, judul, deskripsi, jenis = 'website', gambar = '/og.jpg', indeks = true } = Astro.props;
+const situs = await ambilSitus(bahasa);
 
 const tema = buatToken(await ambilGsm('warna'));
 periksaKontras(tema);
@@ -25,11 +29,14 @@ periksaKontras(tema);
 const keterangan = deskripsi ?? situs.description;
 const jalur = Astro.url.pathname.replace(/\/?$/, '/');
 const kanonis = new URL(jalur, Astro.site).href;
+const teks = ambilTeks(bahasa);
+const absolut = (tujuan: string) => new URL(tujuan.replace(/\/?$/, '/'), Astro.site).href;
+const versi = indeks ? daftarBahasa.flatMap((b) => (alamat[b] ? [{ kode: b, href: absolut(alamat[b]) }] : [])) : [];
 const gambarOg = new URL(gambar, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={bahasa}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,11 +44,14 @@ const gambarOg = new URL(gambar, Astro.site).href;
     <meta name="description" content={keterangan} />
     <meta name="theme-color" content={tema.terang.latar} />
     {indeks ? <link rel="canonical" href={kanonis} /> : <meta name="robots" content="noindex" />}
+    {versi.length > 1 && versi.map((v) => <link rel="alternate" hreflang={v.kode} href={v.href} />)}
+    {versi.length > 1 && alamat.en && <link rel="alternate" hreflang="x-default" href={absolut(alamat.en)} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <meta property="og:type" content={jenis} />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={teks.og} />
+    {versi.filter((v) => v.kode !== bahasa).map((v) => <meta property="og:locale:alternate" content={ambilTeks(v.kode).og} />)}
     <meta property="og:site_name" content={situs.name} />
     <meta property="og:title" content={judul} />
     <meta property="og:description" content={keterangan} />
@@ -54,9 +64,9 @@ const gambarOg = new URL(gambar, Astro.site).href;
     </script>
   </head>
   <body>
-    <a class="lewati" href="#isi">Langsung ke isi</a>
-    <Header />
+    <a class="lewati" href="#isi">{teks.lewati}</a>
+    <Header bahasa={bahasa} alamat={alamat} />
     <main id="isi"><slot /></main>
-    <Footer situs={situs} />
+    <Footer bahasa={bahasa} situs={situs} />
   </body>
 </html>

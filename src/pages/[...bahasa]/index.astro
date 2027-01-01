@@ -1,31 +1,32 @@
 ---
-import { getCollection } from 'astro:content';
-import Ajakan from '../components/Ajakan.astro';
-import DaftarArtikel from '../components/DaftarArtikel.astro';
-import KisiPortofolio from '../components/KisiPortofolio.astro';
-import Ornamen from '../components/Ornamen.astro';
-import Tombol from '../components/Tombol.astro';
-import { ambilArtikel, ambilPortofolio, ambilSitus } from '../konten.ts';
-import Dasar from '../layouts/Dasar.astro';
+import Ajakan from '../../components/Ajakan.astro';
+import DaftarArtikel from '../../components/DaftarArtikel.astro';
+import KisiPortofolio from '../../components/KisiPortofolio.astro';
+import Ornamen from '../../components/Ornamen.astro';
+import Tombol from '../../components/Tombol.astro';
+import { ambilTeks, jalur, jalurKontak, keduaBahasa, ruteBahasa } from '../../bahasa.ts';
+import { ambilArtikel, ambilLayanan, ambilPortofolio, ambilSitus, ambilTestimoni } from '../../konten.ts';
+import Dasar from '../../layouts/Dasar.astro';
 
-const situs = await ambilSitus();
-const portofolio = await ambilPortofolio();
-const artikel = await ambilArtikel();
-const layanan = (await getCollection('layanan')).map((e) => e.data).sort((a, b) => a.order - b.order);
-const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a, b) => a.order - b.order);
+export const getStaticPaths = () => ruteBahasa;
+
+const { bahasa } = Astro.props;
+const teks = ambilTeks(bahasa);
+const situs = await ambilSitus(bahasa);
+const portofolio = await ambilPortofolio(bahasa);
+const artikel = await ambilArtikel(bahasa);
+const layanan = await ambilLayanan(bahasa);
+const testimoni = await ambilTestimoni(bahasa);
 ---
 
-<Dasar judul="Dapur Kode | Agensi pengembangan perangkat lunak dari Bali">
+<Dasar bahasa={bahasa} alamat={keduaBahasa('/')} judul={teks.beranda.judulHalaman}>
   <div class="wadah hero">
     <div>
-      <h1>Saatnya wujudkan ide Anda menjadi nyata</h1>
-      <p class="pengantar">
-        Ingin memasarkan bisnis melalui website atau membuat sistem bisnis Anda menjadi terdigitalisasi, efektif, dan
-        efisien? Jadikan kami partner Anda dalam mewujudkannya.
-      </p>
+      <h1>{teks.beranda.judul}</h1>
+      <p class="pengantar">{teks.beranda.pengantar}</p>
       <div class="aksi">
-        <Tombol href="/kontak-kami">Hubungi kami</Tombol>
-        <Tombol href="/portfolios" varian="garis">Lihat portofolio</Tombol>
+        <Tombol href={jalurKontak[bahasa]}>{teks.nav.kontak}</Tombol>
+        <Tombol href={jalur(bahasa, '/portfolios')} varian="garis">{teks.beranda.lihatPortofolio}</Tombol>
       </div>
     </div>
     <div class="motif"><Ornamen /></div>
@@ -34,7 +35,7 @@ const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a,
   <section class="bagian permukaan" id="layanan">
     <div class="wadah dua-kolom">
       <div class="visi">
-        <h2>Visi kami mendigitalisasikan usaha mikro, kecil, dan menengah</h2>
+        <h2>{teks.beranda.visi}</h2>
         <p>{situs.description}</p>
       </div>
       <ul class="daftar-layanan">
@@ -45,14 +46,17 @@ const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a,
 
   <section class="bagian" id="portofolio">
     <div class="wadah bertumpuk">
-      <h2>Project yang telah kami kerjakan</h2>
-      <KisiPortofolio portofolio={portofolio.slice(0, 5)} sorot />
+      <h2>{teks.beranda.portofolio}</h2>
+      <KisiPortofolio bahasa={bahasa} portofolio={portofolio.slice(0, 5)} sorot />
     </div>
   </section>
 
   <section class="bagian lanjutan" id="testimoni">
     <div class="wadah bertumpuk">
-      <h2>Apa yang mereka katakan tentang kami</h2>
+      <div>
+        <h2>{teks.beranda.testimoni}</h2>
+        {teks.beranda.catatanTestimoni && <p class="catatan">{teks.beranda.catatanTestimoni}</p>}
+      </div>
       <ul class="daftar-testimoni">
         {testimoni.map((t) => (
           <li>
@@ -66,12 +70,12 @@ const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a,
 
   <section class="bagian lanjutan" id="artikel">
     <div class="wadah dua-kolom">
-      <h2>Artikel</h2>
+      <h2>{teks.nav.artikel}</h2>
       <DaftarArtikel artikel={artikel.slice(0, 4)} />
     </div>
   </section>
 
-  <Ajakan id="kontak" />
+  <Ajakan bahasa={bahasa} id="kontak" />
 </Dasar>
 
 <style>
@@ -88,6 +92,7 @@ const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a,
 
   .daftar-testimoni { display: grid; gap: 32px; }
   .daftar-testimoni li { display: grid; gap: 12px; align-content: start; }
+  .catatan { margin-top: 8px; color: var(--redup); font-size: var(--teks-kecil); }
   blockquote { font-size: var(--teks-besar); }
   strong, .daftar-testimoni span { display: block; font-size: var(--teks-kecil); }
   .daftar-testimoni span { color: var(--redup); }

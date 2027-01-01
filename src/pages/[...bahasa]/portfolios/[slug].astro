@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import Ajakan from '../../../components/Ajakan.astro';
+import KepalaHalaman from '../../../components/KepalaHalaman.astro';
+import KisiPortofolio from '../../../components/KisiPortofolio.astro';
+import { ambilTeks, daftarBahasa } from '../../../bahasa.ts';
+import { ambilPortofolio, formatBulan } from '../../../konten.ts';
+import Dasar from '../../../layouts/Dasar.astro';
+
+export const getStaticPaths = (async () => {
+  const rute = await Promise.all(daftarBahasa.map(async (bahasa) => {
+    const semua = await ambilPortofolio(bahasa);
+    return semua.map((data) => ({
+      params: { bahasa: bahasa === 'id' ? undefined : bahasa, slug: data.slug },
+      props: { bahasa, data, lainnya: semua.filter((p) => p.slug !== data.slug).slice(0, 2) },
+    }));
+  }));
+  return rute.flat();
+}) satisfies GetStaticPaths;
+
+const { bahasa, data, lainnya } = Astro.props;
+const { portofolio: teks } = ambilTeks(bahasa);
+---
+
+<Dasar bahasa={bahasa} alamat={data.alamat} judul={`${data.name} | Dapur Kode`} deskripsi={data.description} jenis="article" gambar={data.cover.src}>
+  <KepalaHalaman judul={data.name}><p>{data.description}</p></KepalaHalaman>
+  <div class="bagian lanjutan">
+    <div class="wadah">
+      <dl>
+        <div><dt>{teks.klien}</dt><dd>{data.client}</dd></div>
+        <div><dt>{teks.waktu}</dt><dd>{formatBulan(data.projectDate, bahasa)}</dd></div>
+        <div><dt>{teks.kategori}</dt><dd>{data.category}</dd></div>
+      </dl>
+      <div class="galeri">
+        {data.images.map((gambar, i) => (
+          <Image src={gambar.src} alt={gambar.alt} widths={[480, 800, 1200, 1600]} sizes="(max-width: 1240px) 92vw, 1160px" loading={i === 0 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+    </div>
+  </div>
+  <section class="bagian lanjutan">
+    <div class="wadah lainnya"><h2>{teks.lainnya}</h2><KisiPortofolio bahasa={bahasa} portofolio={lainnya} /></div>
+  </section>
+  <Ajakan bahasa={bahasa} />
+</Dasar>
+
+<style>
+  dl { display: grid; gap: 16px 32px; margin-bottom: var(--jarak-isi); }
+  dt { color: var(--redup); font-size: var(--teks-kecil); }
+  dd { font-weight: 600; }
+  .galeri { display: grid; gap: 32px; }
+  .galeri :global(img) { width: 100%; border: 1px solid var(--garis); border-radius: var(--sudut); }
+  .lainnya { display: grid; gap: var(--jarak-isi); }
+  @media (min-width: 720px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -2,39 +2,44 @@
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import Ajakan from '../../components/Ajakan.astro';
-import DaftarArtikel from '../../components/DaftarArtikel.astro';
-import { ambilArtikel, formatTanggal } from '../../konten.ts';
-import Dasar from '../../layouts/Dasar.astro';
+import Ajakan from '../../../components/Ajakan.astro';
+import DaftarArtikel from '../../../components/DaftarArtikel.astro';
+import { ambilTeks, daftarBahasa } from '../../../bahasa.ts';
+import { ambilArtikel, formatTanggal } from '../../../konten.ts';
+import Dasar from '../../../layouts/Dasar.astro';
 
 export const getStaticPaths = (async () => {
-  const semua = await ambilArtikel();
-  return semua.map((entri) => ({
-    params: { slug: entri.id },
-    props: { entri, lainnya: semua.filter((e) => e.id !== entri.id).slice(0, 3) },
+  const rute = await Promise.all(daftarBahasa.map(async (bahasa) => {
+    const semua = await ambilArtikel(bahasa);
+    return semua.map((artikel) => ({
+      params: { bahasa: bahasa === 'id' ? undefined : bahasa, slug: artikel.slug },
+      props: { bahasa, artikel, lainnya: semua.filter((a) => a.slug !== artikel.slug).slice(0, 3) },
+    }));
   }));
+  return rute.flat();
 }) satisfies GetStaticPaths;
 
-const { entri, lainnya } = Astro.props;
-const { data } = entri;
-const { Content, headings } = await render(entri);
+const { bahasa, artikel, lainnya } = Astro.props;
+const { asli } = artikel;
+const { artikel: teks } = ambilTeks(bahasa);
+const { Content, headings } = await render(artikel.isi);
 const daftarIsi = headings.filter((h) => h.depth === 2);
 ---
 
-<Dasar judul={`${data.title} | Dapur Kode`} deskripsi={data.description} jenis="article" gambar={data.image.src}>
+<Dasar bahasa={bahasa} alamat={artikel.alamat} judul={`${artikel.judul} | Dapur Kode`} deskripsi={artikel.deskripsi} jenis="article" gambar={asli.image.src}>
   <article class="wadah kisi">
     <header>
-      <h1>{data.title}</h1>
+      <h1>{artikel.judul}</h1>
       <p>
-        Oleh <a href={data.author.url}>{data.author.name}</a>
-        {data.publishedAt && <>, <time datetime={data.publishedAt.toISOString()}>{formatTanggal(data.publishedAt)}</time></>}
+        {teks.oleh} <a href={asli.author.url}>{asli.author.name}</a>
+        {asli.publishedAt && <>, <time datetime={asli.publishedAt.toISOString()}>{formatTanggal(asli.publishedAt, bahasa)}</time></>}
       </p>
     </header>
-    <Image class="sampul" src={data.image} alt="" widths={[480, 800, 1248]} sizes="(max-width: 720px) 92vw, 624px" loading="eager" fetchpriority="high" />
+    <Image class="sampul" src={asli.image} alt="" widths={[480, 800, 1248]} sizes="(max-width: 720px) 92vw, 624px" loading="eager" fetchpriority="high" />
     {daftarIsi.length > 1 && (
-      <nav class="daftar-isi" aria-label="Daftar isi">
+      <nav class="daftar-isi" aria-label={teks.daftarIsi}>
         <details>
-          <summary>Daftar isi</summary>
+          <summary>{teks.daftarIsi}</summary>
           <ul>{daftarIsi.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </details>
         <script is:inline>
@@ -43,16 +48,16 @@ const daftarIsi = headings.filter((h) => h.depth === 2);
       </nav>
     )}
     <div class="prosa">
-      {data.youtube && (
-        <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${data.youtube}`} title={`Video untuk artikel ${data.title}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+      {asli.youtube && (
+        <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${asli.youtube}`} title={`${teks.video} ${artikel.judul}`} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
       )}
       <Content />
     </div>
   </article>
   <section class="bagian lanjutan">
-    <div class="wadah lainnya"><h2>Artikel lainnya</h2><DaftarArtikel artikel={lainnya} /></div>
+    <div class="wadah lainnya"><h2>{teks.lainnya}</h2><DaftarArtikel artikel={lainnya} /></div>
   </section>
-  <Ajakan />
+  <Ajakan bahasa={bahasa} />
 </Dasar>
 
 <style>
