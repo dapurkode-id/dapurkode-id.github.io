@@ -113,7 +113,7 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 | `DaftarArtikel` | Gambar sampul, judul, dan topik. Dua sampai empat kolom di layar lebar |
 | `Ornamen` | Di pembuka beranda dan di `Ajakan`, oranye, tidak pernah di belakang teks. Disembunyikan di bawah 720px |
 | `PitaOrnamen` | Deretan separuh ornamen di tepi bawah footer, seperti tepi kain. Tampil di semua lebar |
-| `Ajakan` | Penutup halaman di latar `permukaan`, dengan ornamen terpotong di kanan |
+| `Ajakan` | Penutup halaman di latar `permukaan`, satu tombol tanpa alamat email, dan ornamen terpotong di kanan dengan opasitas 50% agar tidak bersaing dengan `PitaOrnamen` |
 
 ## Gambar
 
