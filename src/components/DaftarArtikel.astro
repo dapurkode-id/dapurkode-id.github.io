@@ -1,8 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Artikel } from '../konten.ts';
 
 interface Props {
-  artikel: CollectionEntry<'articles'>[];
+  artikel: Artikel[];
   tingkat?: 'h2' | 'h3';
 }
 
@@ -10,8 +10,8 @@ const { artikel, tingkat: Judul = 'h3' } = Astro.props;
 ---
 
 <ul>
-  {artikel.map(({ id, data }) => (
-    <li><a href={`/articles/${id}`}><Judul>{data.title}</Judul><span>{data.tags.join(', ')}</span></a></li>
+  {artikel.map(({ href, judul, topik }) => (
+    <li><a href={href}><Judul>{judul}</Judul><span>{topik.join(', ')}</span></a></li>
   ))}
 </ul>
 

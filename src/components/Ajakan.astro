@@ -1,18 +1,23 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { ambilTeks, type Bahasa } from '../bahasa.ts';
 import { ambilSitus } from '../konten.ts';
 import Tombol from './Tombol.astro';
 
-type Props = HTMLAttributes<'section'>;
+interface Props extends HTMLAttributes<'section'> {
+  bahasa: Bahasa;
+}
 
-const { email } = await ambilSitus();
+const { bahasa, ...atribut } = Astro.props;
+const teks = ambilTeks(bahasa);
+const { email } = await ambilSitus(bahasa);
 ---
 
-<section class="bagian permukaan" {...Astro.props}>
+<section class="bagian permukaan" {...atribut}>
   <div class="wadah">
-    <h2>Ingin meningkatkan keuntungan Anda? Bermitralah bersama kami.</h2>
+    <h2>{teks.ajakan}</h2>
     <div class="aksi">
-      <Tombol href={`mailto:${email}`}>Kirim email</Tombol>
+      <Tombol href={`mailto:${email}`}>{teks.kontak.kirimEmail}</Tombol>
       <p>{email}</p>
     </div>
   </div>

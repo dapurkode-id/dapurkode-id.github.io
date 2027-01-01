@@ -1,13 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Logo from './Logo.astro';
-import { navigasi } from '../navigasi.ts';
+import { ambilTeks, navigasi, type Bahasa } from '../bahasa.ts';
+import type { Situs } from '../konten.ts';
 
 interface Props {
-  situs: CollectionEntry<'situs'>['data'];
+  bahasa: Bahasa;
+  situs: Situs;
 }
 
-const { situs } = Astro.props;
+const { bahasa, situs } = Astro.props;
+const { nav } = ambilTeks(bahasa);
 ---
 
 <footer>
@@ -16,10 +18,10 @@ const { situs } = Astro.props;
       <Logo tinggi={48} label={situs.name} />
       <address>{situs.address.map((baris) => <span>{baris}</span>)}</address>
     </div>
-    <nav aria-label="Kaki halaman">
-      <ul>{navigasi.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    <nav aria-label={nav.kaki}>
+      <ul>{navigasi(bahasa).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
-    <ul aria-label="Kontak">
+    <ul aria-label={nav.daftarKontak}>
       <li><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
       {situs.social.map((akun) => <li><a href={akun.url}>{akun.name}</a></li>)}
     </ul>

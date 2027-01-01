@@ -1,0 +1,17 @@
+---
+import KepalaHalaman from '../../../components/KepalaHalaman.astro';
+import KisiPortofolio from '../../../components/KisiPortofolio.astro';
+import { ambilTeks, keduaBahasa, ruteBahasa } from '../../../bahasa.ts';
+import { ambilPortofolio } from '../../../konten.ts';
+import Dasar from '../../../layouts/Dasar.astro';
+
+export const getStaticPaths = () => ruteBahasa;
+
+const { bahasa } = Astro.props;
+const { nav, portofolio: teks } = ambilTeks(bahasa);
+---
+
+<Dasar bahasa={bahasa} alamat={keduaBahasa('/portfolios')} judul={`${nav.portofolio} | Dapur Kode`} deskripsi={teks.deskripsi}>
+  <KepalaHalaman judul={nav.portofolio}><p>{teks.pengantar}</p></KepalaHalaman>
+  <div class="bagian lanjutan"><div class="wadah"><KisiPortofolio bahasa={bahasa} portofolio={await ambilPortofolio(bahasa)} tingkat="h2" sorot /></div></div>
+</Dasar>
