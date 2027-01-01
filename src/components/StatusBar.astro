@@ -1,0 +1,61 @@
+---
+interface Props {
+  halaman: string;
+}
+
+const { halaman } = Astro.props;
+---
+
+<div class="status" aria-hidden="true">
+  <i data-progres></i>
+  <div class="wadah baris">
+    <b data-nama>{halaman}</b>
+    <span class="jalur">~/dapurkode/<span data-nama>{halaman}</span><span class="kursor"></span></span>
+    <span class="persen" data-persen>0%</span>
+  </div>
+</div>
+
+<script>
+  const bagian = [...document.querySelectorAll<HTMLElement>('[data-bagian-halaman]')];
+  const tautan = [...document.querySelectorAll<HTMLAnchorElement>('header a[data-bagian]')];
+  const nama = document.querySelectorAll<HTMLElement>('.status [data-nama]');
+  const persen = document.querySelector<HTMLElement>('[data-persen]');
+  const progres = document.querySelector<HTMLElement>('[data-progres]');
+  let menunggu = false;
+
+  function perbarui(): void {
+    menunggu = false;
+    const jarak = document.documentElement.scrollHeight - innerHeight;
+    const rasio = jarak > 0 ? Math.min(1, scrollY / jarak) : 0;
+    if (persen) persen.textContent = `${Math.round(rasio * 100)}%`;
+    if (progres) progres.style.scale = `${rasio} 1`;
+    const aktif = bagian.findLast((el) => el.getBoundingClientRect().top < innerHeight * 0.45)?.dataset['bagianHalaman'];
+    if (!aktif) return;
+    for (const el of nama) el.textContent = aktif;
+    for (const a of tautan) {
+      if (a.dataset['bagian'] === aktif) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  addEventListener('scroll', () => {
+    if (menunggu) return;
+    menunggu = true;
+    requestAnimationFrame(perbarui);
+  }, { passive: true });
+  perbarui();
+</script>
+
+<style>
+  .status {
+    position: fixed; inset: auto 0 0; height: var(--tinggi-status); z-index: 6; background: var(--hitam); color: var(--putih);
+    font: 14px/var(--tinggi-status) var(--mono); border-top: 1px solid var(--garis-gelap);
+  }
+  .baris { display: flex; gap: 18px; white-space: nowrap; }
+  b { background: var(--oranye); color: var(--hitam); padding-inline: 12px; }
+  .persen { margin-left: auto; }
+  i { position: absolute; left: 0; top: -3px; height: 3px; width: 100%; background: var(--merah); transform-origin: 0; scale: 0 1; }
+  .kursor { display: inline-block; width: 0.6em; height: 3px; margin-left: 0.5em; background: var(--oranye); animation: kedip 1s steps(1) infinite; }
+  @keyframes kedip { 50% { opacity: 0; } }
+  @media (max-width: 600px) { .jalur { display: none; } }
+</style>

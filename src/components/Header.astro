@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import Tombol from './Tombol.astro';
+import { navigasi } from '../navigasi.ts';
+---
+
+<header>
+  <div class="wadah baris">
+    <a class="beranda" href="/" aria-label="Dapur Kode, beranda"><Logo tinggi={42} /></a>
+    <nav aria-label="Utama">
+      <ul>{navigasi.map((item) => <li><a href={item.href} data-bagian={item.bagian}>{item.label}</a></li>)}</ul>
+    </nav>
+    <Tombol href="/#kontak">Hubungi kami</Tombol>
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 5; background: var(--putih); border-bottom: 1px solid var(--hitam); }
+  .baris { display: flex; align-items: center; gap: 32px; min-height: 68px; }
+  .beranda { margin-right: auto; }
+  ul { display: flex; gap: 4px; }
+  nav a {
+    display: flex; align-items: center; height: 44px; padding-inline: 14px; text-decoration: none;
+    border-bottom: 2px solid transparent; transition: border-color 0.15s;
+  }
+  nav a:hover, nav a[aria-current] { border-color: var(--merah); }
+  @media (max-width: 900px) { nav { display: none; } }
+</style>

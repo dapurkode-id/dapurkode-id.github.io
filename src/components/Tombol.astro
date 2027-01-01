@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string;
+  varian?: 'utama' | 'garis' | 'terang';
+}
+
+const { href, varian = 'utama' } = Astro.props;
+---
+
+<a class:list={['tombol', varian]} href={href}><slot /></a>
+
+<style>
+  .tombol {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+    font-weight: 500; text-decoration: none; border: 1px solid var(--hitam);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .utama { background: var(--hitam); color: var(--putih); }
+  .utama:hover { background: var(--putih); color: var(--hitam); }
+  .garis { color: var(--hitam); }
+  .garis:hover { background: var(--hitam); color: var(--putih); }
+  .terang { background: var(--putih); color: var(--hitam); border-color: var(--putih); }
+  .terang:hover { background: var(--hitam); color: var(--putih); border-color: var(--hitam); }
+</style>
