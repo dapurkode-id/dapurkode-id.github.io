@@ -1,15 +1,26 @@
 ---
 nama: Dapur Kode
-versi: 1
+versi: 2
 dial: { energi: 1, ritme: 2, gerak: 1 }
 warna:
-  oranye: "#F79420"
-  merah: "#EE4237"
-  hitam: "#231F20"
-  putih: "#FFFFFF"
-  permukaan: "#F4F3F3"
-  garis: "#DAD7D7"
-  redup: "#5E585A"
+  terang:
+    oranye: "#F79420"
+    merah: "#EE4237"
+    tinta-oranye: "#231F20"
+    latar: "#FFFFFF"
+    permukaan: "#F4F3F3"
+    tinta: "#231F20"
+    redup: "#5E585A"
+    garis: "#DAD7D7"
+  gelap:
+    oranye: "#F79420"
+    merah: "#EE4237"
+    tinta-oranye: "#231F20"
+    latar: "#1A1718"
+    permukaan: "#231F20"
+    tinta: "#EDEAEA"
+    redup: "#B5AEAF"
+    garis: "#453F41"
 huruf:
   judul: "'Jost Variable', Futura, 'Century Gothic', sans-serif"
   baca: "'Atkinson Hyperlegible Next Variable', system-ui, sans-serif"
@@ -41,7 +52,7 @@ Acuan untuk siapa pun, manusia atau AI, yang mengubah tampilan situs. Nilai di b
 
 Situs agensi perangkat lunak dari Bali untuk pemilik usaha kecil dan menengah. Mereka datang untuk menilai hasil kerja dan mencari cara menghubungi, sering kali dari ponsel.
 
-Tampilannya tenang: latar putih, teks gelap, banyak ruang kosong, dan satu aksen oranye. Isi yang menonjol, bukan hiasannya.
+Tampilannya tenang: latar polos, banyak ruang kosong, dan satu aksen oranye. Isi yang menonjol, bukan hiasannya.
 
 ## Urutan prioritas
 
@@ -61,11 +72,18 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 
 ## Warna
 
-- `putih` adalah latar utama. `permukaan` dipakai untuk memisahkan bagian, paling banyak dua kali per halaman dan tidak berurutan.
-- `hitam` untuk judul dan isi. `redup` hanya untuk keterangan pendek.
-- `oranye` untuk tombol utama dan ornamen. Jangan dipakai sebagai warna teks karena kontrasnya di atas putih hanya 2,28:1.
+- `latar` untuk halaman. `permukaan` memisahkan bagian, paling banyak dua kali per halaman dan tidak berurutan.
+- `tinta` untuk judul dan isi. `redup` hanya untuk keterangan pendek. `tinta-oranye` khusus teks di atas oranye.
+- `oranye` untuk tombol utama dan ornamen. Jangan dipakai sebagai warna teks karena kontrasnya di tema terang hanya 2,28:1.
 - `merah` untuk garis bawah menu aktif dan tautan yang disorot. Jangan dipakai sebagai warna teks atau latar.
-- Semua pasangan teks dan latar harus terdaftar di `src/design/tokens.ts` dan lolos WCAG AA.
+- Semua pasangan warna harus terdaftar di `src/design/tokens.ts` dan lolos WCAG AA di kedua tema.
+
+### Tema terang dan gelap
+
+- Tema mengikuti pengaturan perangkat. Tombol di header menggantinya, dan pilihan itu diingat di peramban.
+- Nama token menyebut peran, bukan warna. Komponen tidak boleh punya aturan khusus untuk salah satu tema.
+- Tema gelap memakai hitam kecokelatan dari logo, bukan hitam pekat, dan teks putih lembut agar tidak silau.
+- Gambar tidak digelapkan. Logo memakai versi berwarna dengan tulisan terang, sesuai GSM untuk latar hitam.
 
 ## Tipografi
 
@@ -88,12 +106,21 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 | Komponen | Aturan |
 | --- | --- |
 | `Tombol` | `utama` oranye, satu per layar. `garis` untuk pilihan kedua |
-| `Header` | Logo, tiga menu, dan tombol kontak. Di ponsel hanya logo dan Menu |
-| `KepalaHalaman` | Judul dan satu paragraf di latar putih |
+| `Header` | Logo, tiga menu, tautan bahasa, tombol tema, dan tombol kontak. Di ponsel hanya logo, tautan bahasa, tombol tema, dan Menu |
+| `TombolTema` | Ikon lingkaran setengah terisi, lambang umum untuk kontras terang dan gelap |
+| `KepalaHalaman` | Judul dan satu paragraf tanpa latar khusus |
 | `KisiPortofolio` | Gambar dan keterangan tanpa kotak. `sorot` membuat proyek terbaru lebih besar |
 | `DaftarArtikel` | Judul dan topik, dipisah garis |
 | `Ornamen` | Hanya di pembuka beranda, oranye, tidak di belakang teks |
 | `Ajakan` | Penutup halaman di latar `permukaan` |
+
+## Bahasa
+
+- Semua halaman tersedia dalam Bahasa Indonesia dan Inggris karena sebagian klien adalah ekspatriat.
+- Tautan bahasa di header menulis bahasa tujuan (`EN` atau `ID`), terlihat di semua lebar, dan membuka halaman yang sama. Jangan memakai bendera: bendera melambangkan negara, bukan bahasa.
+- Bahasa tidak diganti otomatis menurut perangkat atau lokasi. Pengunjung yang memilih.
+- Teks antarmuka hanya ditulis di `src/teks/`, bukan di komponen. Terjemahan menyampaikan isi yang sama, tanpa klaim tambahan.
+- Testimoni terjemahan diberi keterangan bahwa aslinya berbahasa Indonesia.
 
 ## Gerak
 
@@ -115,5 +142,5 @@ Daftar ini disaring dari [anti-slop](https://github.com/miqdadbadjuber/anti-slop
 
 1. Pakai token dan komponen yang ada. Jika perlu nilai baru, ubah berkas ini dan kodenya dalam pull request yang sama.
 2. Tulis alasan satu kalimat untuk setiap keputusan besar.
-3. Periksa di lebar 320, 390, 768, 1024, dan 1440 piksel, lalu dengan papan ketik saja.
+3. Periksa di lebar 320, 390, 768, 1024, dan 1440 piksel, di kedua tema, lalu dengan papan ketik saja.
 4. Jalankan `npm test`, `npm run check`, `npm run build`, dan `npm run test:dist`.

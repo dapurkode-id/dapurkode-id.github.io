@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Tombol from './Tombol.astro';
+import TombolTema from './TombolTema.astro';
 import { ambilTeks, daftarBahasa, jalur as jalurBahasa, jalurKontak, navigasi, type Alamat, type Bahasa } from '../bahasa.ts';
 
 interface Props {
@@ -26,8 +27,9 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
     <nav class="lebar" aria-label={nav.utama}>
       <ul>{menuUtama.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
     </nav>
-    <div class="lebar"><Tombol href={kontak} varian="garis">{nav.kontak}</Tombol></div>
     {bahasaLain.map((b) => <a class="bahasa" href={b.href} lang={b.kode} hreflang={b.kode} aria-label={b.teks.keBahasaIni}>{b.teks.kode}</a>)}
+    <TombolTema label={nav.temaGelap} />
+    <div class="lebar"><Tombol href={kontak} varian="garis">{nav.kontak}</Tombol></div>
     <details>
       <summary>{nav.menu}</summary>
       <nav aria-label={nav.menu}>
@@ -50,7 +52,7 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
 </script>
 
 <style>
-  header { position: sticky; top: 0; z-index: 5; background: var(--putih); border-bottom: 1px solid var(--garis); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--latar); border-bottom: 1px solid var(--garis); }
   .baris { display: flex; align-items: center; gap: 4px; min-height: 64px; }
   .beranda { margin-right: auto; }
   .lebar { display: none; }
@@ -66,7 +68,7 @@ const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) 
   summary:focus-visible { outline-offset: -3px; }
   summary::-webkit-details-marker { display: none; }
   details[open] summary { text-decoration: underline 2px var(--merah); text-underline-offset: 0.3em; }
-  details nav { position: absolute; inset: 100% 0 auto; padding-block: 8px; background: var(--putih); border-block: 1px solid var(--garis); }
+  details nav { position: absolute; inset: 100% 0 auto; padding-block: 8px; background: var(--latar); border-block: 1px solid var(--garis); }
   details a { display: flex; align-items: center; min-height: 52px; padding-inline: var(--jarak-tepi); text-decoration: none; }
   details a[aria-current] { font-weight: 700; }
   @media (min-width: 720px) {

@@ -12,6 +12,7 @@ export const id = {
     artikel: 'Artikel',
     kontak: 'Hubungi kami',
     menu: 'Menu',
+    temaGelap: 'Tema gelap',
     beranda: 'Dapur Kode, beranda',
     utama: 'Utama',
     kaki: 'Kaki halaman',

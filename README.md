@@ -36,9 +36,19 @@ Folder `gsm/` adalah salinan terstruktur dari Graphic Standard Manual (`GSMDAPUR
 | `src/data/testimoni/` | Testimoni klien |
 | `src/content/articles/` | Artikel. `publishedAt` boleh kosong jika tanggalnya tidak diketahui |
 | `src/content/portfolios/` | Portofolio. `projectDate` ditulis `TTTT-BB` |
+| `src/content/articles-en/` | Terjemahan artikel. `original` menunjuk artikel aslinya |
+| `src/teks/` | Teks antarmuka: menu, judul bagian, tombol |
 | `src/assets/media/` | Gambar artikel, portofolio, dan penulis |
 
 Isi di atas juga bisa diubah lewat Pages CMS. Kolomnya diatur di `.pages.yml`, skema yang mengikat ada di `src/content.config.ts`, dan keduanya dijaga tetap cocok oleh `tests/cms.test.ts`. Cara pakainya ada di [docs/panduan-editor.md](docs/panduan-editor.md).
+
+## Dua bahasa
+
+Bahasa Indonesia ada di alamat lama, bahasa Inggris di bawah `/en/`. Satu berkas di `src/pages/[...bahasa]/` menghasilkan keduanya, dan `src/bahasa.ts` mengatur alamatnya.
+
+- Layanan, testimoni, dan portofolio menyimpan versi Inggris di kolom `en` pada berkas yang sama. Artikel punya berkas sendiri agar alamatnya ikut berbahasa Inggris.
+- Isi yang belum diterjemahkan tidak tampil di halaman Inggris, jadi tidak ada halaman setengah terjemahan.
+- `npm run check` gagal jika teks antarmuka Inggris kurang. `npm run test:dist` memeriksa bahasa halaman dan pasangan `hreflang`.
 
 ## Penayangan
 

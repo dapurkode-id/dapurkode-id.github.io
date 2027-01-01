@@ -14,6 +14,7 @@ export const en: Teks = {
     artikel: 'Articles',
     kontak: 'Contact us',
     menu: 'Menu',
+    temaGelap: 'Dark theme',
     beranda: 'Dapur Kode, home',
     utama: 'Main',
     kaki: 'Footer',
