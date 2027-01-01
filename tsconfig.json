@@ -3,5 +3,6 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"],
   "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true,
-    "types": ["node"] }
+    "types": ["node"],
+    "paths": { "@media/*": ["./src/assets/media/*"] } }
 }

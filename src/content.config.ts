@@ -4,6 +4,10 @@ import { z } from 'astro/zod';
 import { gsmSchema } from './design/gsm-schema.ts';
 import { gsmLoader } from './loaders/gsm.ts';
 
+// Kolom opsional yang dikosongkan di CMS tersimpan sebagai '' atau null.
+const opsional = <T extends z.ZodType>(skema: T) =>
+  z.preprocess((nilai) => (nilai === '' || nilai === null ? undefined : nilai), skema.optional());
+
 const gsm = defineCollection({ loader: gsmLoader(), schema: gsmSchema });
 
 const situs = defineCollection({
@@ -13,8 +17,8 @@ const situs = defineCollection({
     description: z.string(),
     email: z.email(),
     address: z.array(z.string()).min(1),
-    social: z.array(z.object({ name: z.string(), url: z.url() })),
-    whatsapp: z.string().regex(/^62\d{8,13}$/).optional(),
+    social: z.array(z.object({ name: z.string(), url: z.url() })).default([]),
+    whatsapp: opsional(z.string().regex(/^62\d{8,13}$/)),
   }),
 });
 
@@ -47,7 +51,8 @@ const articles = defineCollection({
       image: image(),
       author: z.object({ name: z.string(), url: z.url(), image: image() }),
       tags: z.array(z.string()).min(1),
-      publishedAt: z.coerce.date().optional(),
+      publishedAt: opsional(z.coerce.date()),
+      youtube: opsional(z.string().regex(/^[\w-]{11}$/, 'Isi dengan ID video, bukan tautannya')),
     }),
 });
 

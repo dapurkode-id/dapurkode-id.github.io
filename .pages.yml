@@ -1,0 +1,143 @@
+# Konfigurasi Pages CMS (https://app.pagescms.org). Panduan: docs/panduan-editor.md
+# Folder gsm/ sengaja tidak dibuka di sini: aturan merek diubah lewat pull request.
+media:
+  - name: artikel
+    label: Gambar artikel
+    input: src/assets/media/artikel
+    output: "@media/artikel"
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: portofolio
+    label: Gambar portofolio
+    input: src/assets/media/portofolio
+    output: "@media/portofolio"
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: penulis
+    label: Foto penulis
+    input: src/assets/media/penulis
+    output: "@media/penulis"
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: articles
+    label: Artikel
+    type: collection
+    path: src/content/articles
+    operations: { rename: false } # alamat halaman mengikuti nama berkas
+    filename: "{primary}.md"
+    view:
+      fields: [title, publishedAt]
+      primary: title
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - name: description
+        label: Ringkasan
+        description: Satu atau dua kalimat. Tampil di hasil pencarian Google.
+        type: text
+        required: true
+      - { name: image, label: Gambar utama, type: image, required: true, options: { media: artikel } }
+      - name: author
+        label: Penulis
+        type: object
+        required: true
+        fields:
+          - { name: name, label: Nama, type: string, required: true }
+          - { name: url, label: Situs penulis, type: string, required: true, pattern: "^https://.+" }
+          - { name: image, label: Foto, type: image, required: true, options: { media: penulis } }
+      - { name: tags, label: Topik, type: string, required: true, list: { min: 1 } }
+      - name: publishedAt
+        label: Tanggal terbit
+        description: Kosongkan jika tanggalnya tidak diketahui.
+        type: date
+        default: ""
+      - name: youtube
+        label: ID video YouTube
+        description: "Opsional. Untuk https://youtu.be/fq4N0hgOWzU isinya fq4N0hgOWzU."
+        type: string
+        pattern: "^[A-Za-z0-9_-]{11}$"
+      - { name: body, label: Isi artikel, type: rich-text, options: { format: markdown, media: artikel } }
+
+  - name: portfolios
+    label: Portofolio
+    type: collection
+    path: src/content/portfolios
+    operations: { rename: false } # alamat halaman mengikuti nama berkas
+    filename: "{primary}.md"
+    view:
+      fields: [name, client, projectDate]
+      primary: name
+    fields:
+      - { name: name, label: Nama project, type: string, required: true }
+      - { name: client, label: Klien, type: string, required: true }
+      - name: projectDate
+        label: Waktu pengerjaan
+        description: Tahun dan bulan, misalnya 2021-06.
+        type: string
+        required: true
+        pattern: "^[0-9]{4}-(0[1-9]|1[0-2])$"
+      - { name: category, label: Kategori, type: string, required: true }
+      - { name: description, label: Deskripsi, type: text, required: true }
+      - { name: cover, label: Gambar sampul, type: image, required: true, options: { media: portofolio } }
+      - name: images
+        label: Galeri
+        type: object
+        required: true
+        list: { min: 1 }
+        fields:
+          - { name: src, label: Gambar, type: image, required: true, options: { media: portofolio } }
+          - name: alt
+            label: Keterangan gambar
+            description: Jelaskan isi gambar untuk pembaca layar.
+            type: string
+            required: true
+
+  - name: layanan
+    label: Layanan
+    type: collection
+    path: src/data/layanan
+    filename: "{primary}.yaml"
+    format: yaml
+    view: { fields: [title, order], primary: title }
+    fields:
+      - { name: title, label: Nama layanan, type: string, required: true }
+      - { name: description, label: Deskripsi, type: text, required: true }
+      - { name: glyph, label: Simbol, type: select, required: true, options: { values: ["<", "/", ">"] } }
+      - { name: order, label: Urutan, type: number, required: true }
+
+  - name: testimoni
+    label: Testimoni
+    type: collection
+    path: src/data/testimoni
+    filename: "{primary}.yaml"
+    format: yaml
+    view: { fields: [name, role, order], primary: name }
+    fields:
+      - { name: quote, label: Kutipan, type: text, required: true }
+      - { name: name, label: Nama, type: string, required: true }
+      - { name: role, label: Jabatan, type: string, required: true }
+      - { name: order, label: Urutan, type: number, required: true }
+
+  - name: situs
+    label: Kontak dan deskripsi
+    type: file
+    path: src/data/situs/situs.yaml
+    format: yaml
+    fields:
+      - { name: name, label: Nama, type: string, required: true }
+      - { name: description, label: Deskripsi, type: text, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: address, label: Baris alamat, type: string, required: true, list: { min: 1 } }
+      - name: social
+        label: Media sosial
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Nama, type: string, required: true }
+          - { name: url, label: Tautan, type: string, required: true, pattern: "^https://.+" }
+      - name: whatsapp
+        label: Nomor WhatsApp
+        description: Opsional. Mulai dengan 62, tanpa spasi atau tanda plus.
+        type: string
+        pattern: "^62[0-9]{8,13}$"
