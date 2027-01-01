@@ -17,7 +17,6 @@ const { halaman } = Astro.props;
 
 <script>
   const bagian = [...document.querySelectorAll<HTMLElement>('[data-bagian-halaman]')];
-  const tautan = [...document.querySelectorAll<HTMLAnchorElement>('header a[data-bagian]')];
   const nama = document.querySelectorAll<HTMLElement>('.status [data-nama]');
   const persen = document.querySelector<HTMLElement>('[data-persen]');
   const progres = document.querySelector<HTMLElement>('[data-progres]');
@@ -32,10 +31,6 @@ const { halaman } = Astro.props;
     const aktif = bagian.findLast((el) => el.getBoundingClientRect().top < innerHeight * 0.45)?.dataset['bagianHalaman'];
     if (!aktif) return;
     for (const el of nama) el.textContent = aktif;
-    for (const a of tautan) {
-      if (a.dataset['bagian'] === aktif) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    }
   }
 
   addEventListener('scroll', () => {

@@ -1,0 +1,15 @@
+---
+interface Props {
+  judul: string;
+}
+
+const { judul } = Astro.props;
+---
+
+<div class="kepala-halaman"><div class="wadah"><h1>{judul}</h1><slot /></div></div>
+
+<style>
+  .kepala-halaman { background: var(--oranye); border-bottom: 1px solid var(--hitam); padding-block: clamp(40px, 6vw, 80px); }
+  h1 { max-width: 18em; font-size: clamp(36px, 5vw, 64px); }
+  .kepala-halaman :global(p) { max-width: 42em; margin-top: 18px; font-size: 20px; }
+</style>

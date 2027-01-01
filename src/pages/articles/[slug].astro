@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import DaftarArtikel from '../../components/DaftarArtikel.astro';
+import KepalaHalaman from '../../components/KepalaHalaman.astro';
+import { ambilArtikel, formatTanggal } from '../../konten.ts';
+import Dasar from '../../layouts/Dasar.astro';
+
+export const getStaticPaths = (async () => {
+  const semua = await ambilArtikel();
+  return semua.map((entri) => ({
+    params: { slug: entri.id },
+    props: { entri, lainnya: semua.filter((e) => e.id !== entri.id).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entri, lainnya } = Astro.props;
+const { data } = entri;
+const { Content, headings } = await render(entri);
+const daftarIsi = headings.filter((h) => h.depth === 2);
+---
+
+<Dasar judul={`${data.title} | Dapur Kode`} deskripsi={data.description} halaman="artikel" jenis="article" gambar={data.image.src}>
+  <KepalaHalaman judul={data.title}>
+    <p>
+      Oleh <a href={data.author.url}>{data.author.name}</a>
+      {data.publishedAt && <>, <time datetime={data.publishedAt.toISOString()}>{formatTanggal(data.publishedAt)}</time></>}
+    </p>
+  </KepalaHalaman>
+  <div class="bagian">
+    <div class="wadah kisi">
+      <aside>
+        <details open>
+          <summary>Daftar isi</summary>
+          <ul>{daftarIsi.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+      </aside>
+      <article class="prosa">
+        <Image src={data.image} alt="" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 760px" loading="eager" />
+        <Content />
+      </article>
+    </div>
+  </div>
+  <section class="bagian lainnya">
+    <div class="wadah"><h2>Artikel lainnya</h2><DaftarArtikel artikel={lainnya} /></div>
+  </section>
+</Dasar>
+
+<style>
+  .kisi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  aside { position: sticky; top: 92px; max-height: calc(100vh - 140px); overflow-y: auto; border: 1px solid var(--garis); }
+  summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
+  aside li { border-top: 1px solid var(--garis); }
+  aside a { display: block; padding: 9px 18px; font-size: 17px; line-height: 1.35; text-decoration: none; }
+  aside a:hover { background: var(--permukaan); text-decoration: underline; }
+  .lainnya { background: var(--permukaan); border-block: 1px solid var(--garis); }
+
+  .prosa { max-width: 760px; font-size: 19px; line-height: 1.65; }
+  .prosa > :global(* + *) { margin-top: 1.1em; }
+  .prosa :global(h2) { margin-top: 1.9em; font-size: 30px; line-height: 1.15; }
+  .prosa :global(h3) { margin-top: 1.6em; }
+  .prosa :global(ol), .prosa :global(ul) { padding-left: 1.5em; }
+  .prosa :global(ul) { list-style: square; }
+  .prosa :global(li::marker) { color: var(--merah); }
+  .prosa :global(pre) { padding: 18px 20px; overflow-x: auto; font: 15px/1.6 var(--mono); }
+  .prosa :global(:not(pre) > code) { padding: 0.1em 0.35em; background: var(--permukaan); font: 0.85em var(--mono); overflow-wrap: anywhere; }
+  .prosa :global(.video) { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+  @media (max-width: 900px) { .kisi { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; } }
+</style>

@@ -38,4 +38,31 @@ const testimoni = defineCollection({
   }),
 });
 
-export const collections = { gsm, situs, layanan, testimoni };
+const articles = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/articles' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      image: image(),
+      author: z.object({ name: z.string(), url: z.url(), image: image() }),
+      tags: z.array(z.string()).min(1),
+      publishedAt: z.coerce.date().optional(),
+    }),
+});
+
+const portfolios = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/portfolios' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      client: z.string(),
+      projectDate: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Tulis waktu pengerjaan sebagai TTTT-BB'),
+      category: z.string(),
+      description: z.string(),
+      cover: image(),
+      images: z.array(z.object({ src: image(), alt: z.string() })).min(1),
+    }),
+});
+
+export const collections = { gsm, situs, layanan, testimoni, articles, portfolios };

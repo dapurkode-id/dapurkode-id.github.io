@@ -12,6 +12,7 @@ npm run dev      # http://localhost:4321
 npm test         # kontras dan token warna
 npm run check    # tipe dan skema konten
 npm run build    # hasil statis di dist/
+npm run test:dist # tautan, canonical, dan alamat lama di dist/
 ```
 
 ## Aturan merek
@@ -29,3 +30,10 @@ Folder `gsm/` adalah salinan terstruktur dari Graphic Standard Manual (`GSMDAPUR
 | `src/data/situs/situs.yaml` | Deskripsi, email, alamat, media sosial |
 | `src/data/layanan/` | Layanan |
 | `src/data/testimoni/` | Testimoni klien |
+| `src/content/articles/` | Artikel. `publishedAt` boleh kosong jika tanggalnya tidak diketahui |
+| `src/content/portfolios/` | Portofolio. `projectDate` ditulis `TTTT-BB` |
+| `src/assets/media/` | Gambar artikel, portofolio, dan penulis |
+
+## Penayangan
+
+Push ke `main` menjalankan pemeriksaan, build, lalu deploy ke GitHub Pages. Pull request hanya menjalankan pemeriksaan dan build. Di Settings > Pages, Source harus GitHub Actions dan Custom domain harus `dapurkode.id`.

@@ -1,0 +1,10 @@
+---
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import Tombol from '../components/Tombol.astro';
+import Dasar from '../layouts/Dasar.astro';
+---
+
+<Dasar judul="Halaman tidak ditemukan | Dapur Kode" halaman="404" indeks={false}>
+  <KepalaHalaman judul="Halaman tidak ditemukan"><p>Alamat ini tidak ada di situs kami. Periksa penulisannya atau mulai lagi dari beranda.</p></KepalaHalaman>
+  <div class="bagian"><div class="wadah"><Tombol href="/">Buka beranda</Tombol></div></div>
+</Dasar>
