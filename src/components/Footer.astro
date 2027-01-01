@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Logo from './Logo.astro';
+import { navigasi } from '../navigasi.ts';
+
+interface Props {
+  situs: CollectionEntry<'situs'>['data'];
+}
+
+const { situs } = Astro.props;
+---
+
+<footer>
+  <div class="wadah kisi">
+    <div>
+      <Logo tinggi={54} label={situs.name} />
+      <address>{situs.address.map((baris) => <span>{baris}</span>)}</address>
+    </div>
+    <nav aria-label="Kaki halaman">
+      <h2>Jelajahi</h2>
+      <ul>{navigasi.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2>Kontak</h2>
+      <ul>
+        <li><a href={`mailto:${situs.email}`}>{situs.email}</a></li>
+        {situs.social.map((akun) => <li><a href={akun.url}>{akun.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 56px; }
+  .kisi { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+  address { font-style: normal; color: var(--redup); }
+  address span { display: block; }
+  h2 { font-size: 18px; letter-spacing: 0; margin-bottom: 6px; }
+  li a { display: inline-flex; min-height: 36px; align-items: center; }
+  @media (max-width: 900px) { .kisi { grid-template-columns: minmax(0, 1fr); } }
+</style>

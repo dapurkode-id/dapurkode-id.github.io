@@ -1,0 +1,25 @@
+---
+import LogoSvg from '../assets/brand/logo.svg';
+import { ambilGsm } from '../design/gsm.ts';
+
+interface Props {
+  tinggi: number;
+  label?: string;
+}
+
+const { tinggi, label } = Astro.props;
+const aturan = await ambilGsm('logo');
+if (tinggi < aturan.ukuranMinimumPx) {
+  throw new Error(`Logo setinggi ${tinggi}px lebih kecil dari batas GSM ${aturan.ukuranMinimumPx}px.`);
+}
+const lebar = Math.round((tinggi * 546) / 258);
+const ruang = Math.ceil(tinggi * aturan.ruangKosong.rasioTinggi);
+const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
+---
+
+<span class="logo" style={`--ruang:${ruang}px`}><LogoSvg width={lebar} height={tinggi} {...a11y} /></span>
+
+<style>
+  .logo { display: inline-block; padding: var(--ruang); margin-left: calc(var(--ruang) * -1); color: var(--hitam); }
+  .logo :global(svg) { display: block; }
+</style>

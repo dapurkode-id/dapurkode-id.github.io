@@ -1,0 +1,59 @@
+---
+import { getEntry } from 'astro:content';
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import StatusBar from '../components/StatusBar.astro';
+import { ambilGsm } from '../design/gsm.ts';
+import { buatToken, periksaKontras, tokenKeCss } from '../design/tokens.ts';
+
+interface Props {
+  judul: string;
+  deskripsi?: string;
+  halaman: string;
+}
+
+const { judul, deskripsi, halaman } = Astro.props;
+const situs = (await getEntry('situs', 'situs'))?.data;
+if (!situs) throw new Error('src/data/situs/situs.yaml tidak ditemukan.');
+
+const token = buatToken(await ambilGsm('warna'));
+periksaKontras(token);
+
+const keterangan = deskripsi ?? situs.description;
+const kanonis = new URL(Astro.url.pathname, Astro.site).href;
+const gambar = new URL('/site-images/dapurkode-1.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={keterangan} />
+    <meta name="theme-color" content={token.oranye} />
+    <link rel="canonical" href={kanonis} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={situs.name} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={keterangan} />
+    <meta property="og:url" content={kanonis} />
+    <meta property="og:image" content={gambar} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:inline set:html={tokenKeCss(token)}></style>
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Langsung ke isi</a>
+    <Header />
+    <main id="isi"><slot /></main>
+    <Footer situs={situs} />
+    <StatusBar halaman={halaman} />
+  </body>
+</html>
