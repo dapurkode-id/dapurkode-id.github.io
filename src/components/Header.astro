@@ -2,27 +2,61 @@
 import Logo from './Logo.astro';
 import Tombol from './Tombol.astro';
 import { navigasi } from '../navigasi.ts';
+
+const jalur = Astro.url.pathname;
+const aktif = (href: string) => (jalur === href || jalur.startsWith(`${href}/`) ? 'page' : undefined);
 ---
 
 <header>
   <div class="wadah baris">
     <a class="beranda" href="/" aria-label="Dapur Kode, beranda"><Logo tinggi={42} /></a>
-    <nav aria-label="Utama">
-      <ul>{navigasi.map((item) => <li><a href={item.href} data-bagian={item.bagian}>{item.label}</a></li>)}</ul>
+    <nav class="lebar" aria-label="Utama">
+      <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
     </nav>
-    <Tombol href="/#kontak">Hubungi kami</Tombol>
+    <Tombol href="/kontak-kami">Hubungi kami</Tombol>
+    <details>
+      <summary>Menu</summary>
+      <nav aria-label="Menu">
+        <ul>{navigasi.map((item) => <li><a href={item.href} aria-current={aktif(item.href)}>{item.label}</a></li>)}</ul>
+      </nav>
+    </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('header details');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof HTMLAnchorElement) menu.open = false;
+  });
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
 
 <style>
   header { position: sticky; top: 0; z-index: 5; background: var(--putih); border-bottom: 1px solid var(--hitam); }
   .baris { display: flex; align-items: center; gap: 32px; min-height: 68px; }
   .beranda { margin-right: auto; }
-  ul { display: flex; gap: 4px; }
-  nav a {
+  .lebar ul { display: flex; gap: 4px; }
+  .lebar a {
     display: flex; align-items: center; height: 44px; padding-inline: 14px; text-decoration: none;
     border-bottom: 2px solid transparent; transition: border-color 0.15s;
   }
-  nav a:hover, nav a[aria-current] { border-color: var(--merah); }
-  @media (max-width: 900px) { nav { display: none; } }
+  .lebar a:hover, .lebar a[aria-current] { border-color: var(--merah); }
+  details { display: none; }
+  summary { display: flex; align-items: center; min-height: 48px; padding-inline: 14px; border: 1px solid var(--hitam); cursor: pointer; font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { background: var(--oranye); }
+  details nav { position: absolute; inset: 100% 0 auto; background: var(--putih); border-block: 1px solid var(--hitam); }
+  details a { display: block; padding: 14px clamp(18px, 4vw, 40px); border-top: 1px solid var(--garis); font-size: 20px; text-decoration: none; }
+  details li:first-child a { border-top: 0; }
+  details a[aria-current] { box-shadow: inset 4px 0 var(--merah); }
+  @media (max-width: 900px) {
+    .baris { gap: 10px; }
+    .lebar { display: none; }
+    details { display: block; }
+  }
+  @media (max-width: 420px) { .baris :global(.tombol) { padding-inline: 14px; } }
 </style>

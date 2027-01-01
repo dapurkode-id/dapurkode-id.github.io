@@ -1,16 +1,23 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import DaftarArtikel from '../components/DaftarArtikel.astro';
+import KisiPortofolio from '../components/KisiPortofolio.astro';
 import Ornamen from '../components/Ornamen.astro';
 import Terminal, { type Perintah } from '../components/Terminal.astro';
 import Tombol from '../components/Tombol.astro';
+import { ambilArtikel, ambilPortofolio, ambilSitus } from '../konten.ts';
 import Dasar from '../layouts/Dasar.astro';
 
-const situs = (await getEntry('situs', 'situs'))!.data;
+const situs = await ambilSitus();
+const portofolio = await ambilPortofolio();
+const artikel = await ambilArtikel();
 const layanan = (await getCollection('layanan')).map((e) => e.data).sort((a, b) => a.order - b.order);
 const testimoni = (await getCollection('testimoni')).map((e) => e.data).sort((a, b) => a.order - b.order);
 
 const perintah: [Perintah, ...Perintah[]] = [
   { nama: 'layanan', baris: layanan.map((l) => ({ teks: l.title, href: '#layanan', tanda: l.glyph })) },
+  { nama: 'portofolio', baris: portofolio.map((p) => ({ teks: p.data.name, href: `/portfolios/${p.id}` })) },
+  { nama: 'artikel', baris: artikel.slice(0, 5).map((a) => ({ teks: a.data.title, href: `/articles/${a.id}` })) },
   {
     nama: 'kontak',
     baris: [
@@ -33,8 +40,8 @@ const perintah: [Perintah, ...Perintah[]] = [
           efisien? Jadikan kami partner Anda dalam mewujudkannya.
         </p>
         <div class="aksi">
-          <Tombol href="#kontak">Hubungi kami</Tombol>
-          <Tombol href="#layanan" varian="garis">Lihat layanan</Tombol>
+          <Tombol href="/kontak-kami">Hubungi kami</Tombol>
+          <Tombol href="/portfolios" varian="garis">Lihat portofolio</Tombol>
         </div>
       </div>
       <Terminal perintah={perintah} lokasi={situs.address.at(-1) ?? ''} />
@@ -59,6 +66,13 @@ const perintah: [Perintah, ...Perintah[]] = [
     </div>
   </section>
 
+  <section class="bagian portofolio" id="portofolio" data-bagian-halaman="portofolio">
+    <div class="wadah">
+      <h2>Project yang telah kami kerjakan</h2>
+      <KisiPortofolio portofolio={portofolio.slice(0, 5)} />
+    </div>
+  </section>
+
   <section class="bagian gelap" id="testimoni" data-bagian-halaman="testimoni">
     <div class="wadah">
       <h2>Apa yang mereka katakan tentang kami</h2>
@@ -70,6 +84,13 @@ const perintah: [Perintah, ...Perintah[]] = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="bagian" id="artikel" data-bagian-halaman="artikel">
+    <div class="wadah">
+      <h2>Artikel</h2>
+      <DaftarArtikel artikel={artikel.slice(0, 4)} />
     </div>
   </section>
 
@@ -100,6 +121,8 @@ const perintah: [Perintah, ...Perintah[]] = [
   .daftar-layanan p { margin-top: 10px; color: var(--redup); }
   .tanda { display: block; margin-bottom: 36px; font: 700 92px/1 var(--mono); color: var(--oranye); }
   li:nth-child(even) .tanda { color: var(--merah); }
+
+  .portofolio { background: var(--permukaan); border-block: 1px solid var(--garis); }
 
   .gelap { background: var(--hitam); color: var(--putih); --fokus: var(--oranye); }
   .daftar-testimoni { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--garis-gelap); }
