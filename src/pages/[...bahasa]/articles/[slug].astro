@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Ajakan from '../../../components/Ajakan.astro';
 import DaftarArtikel from '../../../components/DaftarArtikel.astro';
-import { ambilTeks, daftarBahasa } from '../../../bahasa.ts';
+import { ambilTeks, awalan, daftarBahasa } from '../../../bahasa.ts';
 import { ambilArtikel, formatTanggal } from '../../../konten.ts';
 import Dasar from '../../../layouts/Dasar.astro';
 
@@ -12,7 +12,7 @@ export const getStaticPaths = (async () => {
   const rute = await Promise.all(daftarBahasa.map(async (bahasa) => {
     const semua = await ambilArtikel(bahasa);
     return semua.map((artikel) => ({
-      params: { bahasa: bahasa === 'id' ? undefined : bahasa, slug: artikel.slug },
+      params: { bahasa: awalan(bahasa), slug: artikel.slug },
       props: { bahasa, artikel, lainnya: semua.filter((a) => a.slug !== artikel.slug).slice(0, 3) },
     }));
   }));

@@ -7,7 +7,7 @@ import { ambilTeks, daftarBahasa, jalurKontak } from '../bahasa.ts';
 import { ambilSitus } from '../konten.ts';
 import Dasar from '../layouts/Dasar.astro';
 
-/** Satu halaman untuk /kontak-kami dan /en/contact. */
+/** Satu halaman untuk /contact dan /id/kontak-kami. */
 export const getStaticPaths = () =>
   daftarBahasa.map((bahasa) => ({ params: { kontak: jalurKontak[bahasa].slice(1) }, props: { bahasa } }));
 

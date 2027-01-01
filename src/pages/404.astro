@@ -6,15 +6,15 @@ import Dasar from '../layouts/Dasar.astro';
 // GitHub Pages hanya punya satu 404.html untuk semua alamat, jadi isinya dua bahasa.
 ---
 
-<Dasar bahasa="id" alamat={keduaBahasa('/')} judul="Halaman tidak ditemukan | Dapur Kode" indeks={false}>
-  <KepalaHalaman judul="Halaman tidak ditemukan">
-    <p>Alamat ini tidak ada di situs kami. Periksa penulisannya atau mulai lagi dari beranda.</p>
-    <p lang="en">This page does not exist. Check the address or start again from the home page.</p>
+<Dasar bahasa="en" alamat={keduaBahasa('/')} judul="Page not found | Dapur Kode" indeks={false}>
+  <KepalaHalaman judul="Page not found">
+    <p>This page does not exist. Check the address or start again from the home page.</p>
+    <p lang="id">Alamat ini tidak ada di situs kami. Periksa penulisannya atau mulai lagi dari beranda.</p>
   </KepalaHalaman>
   <div class="bagian lanjutan">
     <div class="wadah aksi">
-      <Tombol href="/">Buka beranda</Tombol>
-      <Tombol href="/en" varian="garis"><span lang="en">Open the English home page</span></Tombol>
+      <Tombol href="/">Open the home page</Tombol>
+      <Tombol href="/id" varian="garis"><span lang="id">Buka beranda Bahasa Indonesia</span></Tombol>
     </div>
   </div>
 </Dasar>

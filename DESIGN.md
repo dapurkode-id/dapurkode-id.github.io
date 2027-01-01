@@ -124,6 +124,7 @@ Jika nomor 1 dan 3 bertentangan, nomor 1 yang menang. Logo tetap mengikuti `gsm/
 ## Bahasa
 
 - Semua halaman tersedia dalam Bahasa Indonesia dan Inggris karena sebagian klien adalah ekspatriat.
+- Bahasa Inggris adalah bahasa utama: alamat tanpa awalan berbahasa Inggris, versi Indonesia ada di `/id/`.
 - Tautan bahasa di header menulis bahasa tujuan (`EN` atau `ID`), terlihat di semua lebar, dan membuka halaman yang sama. Jangan memakai bendera: bendera melambangkan negara, bukan bahasa.
 - Bahasa tidak diganti otomatis menurut perangkat atau lokasi. Pengunjung yang memilih.
 - Teks antarmuka hanya ditulis di `src/teks/`, bukan di komponen. Terjemahan menyampaikan isi yang sama, tanpa klaim tambahan.
